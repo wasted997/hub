@@ -2237,7 +2237,7 @@
           </div>
           <div>
             <h3 id="modal-recurring-title" class="font-display text-base font-bold">Recurring Task Templates</h3>
-            <p class="text-xs" style="color:var(--text-secondary)">One-click Daily &amp; Weekly routines added straight to Priority Tasks</p>
+            <p class="text-xs" style="color:var(--text-secondary)">Daily &amp; Weekly routines auto-appear in Today's Tasks automatically</p>
           </div>
         </div>
         <button type="button" class="icon-action-btn" data-close-modal="modal-recurring">
@@ -3443,7 +3443,9 @@
                 platformId: rt.platformId || (out.platforms[0] ? out.platforms[0].id : ''),
                 priority: prio,
                 skillId: rt.skillId || '',
-                frequency: freq
+                frequency: freq,
+                lastSpawnedDate: typeof rt.lastSpawnedDate === 'string' ? rt.lastSpawnedDate : '',
+                lastSpawnedWeek: typeof rt.lastSpawnedWeek === 'string' ? rt.lastSpawnedWeek : ''
               };
             }).filter((rt) => rt.title !== '')
           : [];
@@ -3720,6 +3722,7 @@
               state = normalizeState({ ...data.state, updatedAt: remoteTime });
               applyTheme(state.theme);
               persistLocal();
+              autoSyncRecurringTasks(true);
               renderAll();
               if (!silent) showToast('Pulled latest cloud data');
             } else if (state.updatedAt > remoteTime && state.updatedAt > 0) {
@@ -5106,16 +5109,81 @@
           .join('');
       }
 
+      function getCurrentMondayStr() {
+        const nowLocal = new Date();
+        const diffToMon = (nowLocal.getDay() + 6) % 7;
+        return getDateStr(-diffToMon);
+      }
+
+      function autoSyncRecurringTasks(silent = true) {
+        const templates = Array.isArray(state.recurringTemplates) ? state.recurringTemplates : [];
+        if (templates.length === 0) return 0;
+
+        const todayStr = getDateStr(0);
+        const weekKey = getCurrentMondayStr();
+        let added = 0;
+        let touched = false;
+
+        templates.forEach((rt) => {
+          const isDaily = rt.frequency === 'Daily';
+          const needsSpawn = isDaily
+            ? rt.lastSpawnedDate !== todayStr
+            : rt.lastSpawnedWeek !== weekKey;
+
+          if (!needsSpawn) return;
+
+          const normTitle = rt.title.trim().toLowerCase();
+          const alreadyExistsToday = state.tasks.some((t) => {
+            const tDate = t.dueDate || todayStr;
+            const sameTitle = t.title.trim().toLowerCase() === normTitle;
+            if (isDaily) return sameTitle && tDate === todayStr;
+            return sameTitle && tDate >= weekKey;
+          });
+
+          if (!alreadyExistsToday) {
+            state.tasks.unshift({
+              id: 'task_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              title: rt.title,
+              platformId: rt.platformId || (state.platforms[0] ? state.platforms[0].id : ''),
+              priority: rt.priority || 'Medium',
+              skillId: rt.skillId || '',
+              subtaskId: '',
+              dueDate: todayStr,
+              completed: false,
+              createdAt: Date.now()
+            });
+            added += 1;
+          }
+
+          if (isDaily) rt.lastSpawnedDate = todayStr;
+          else rt.lastSpawnedWeek = weekKey;
+          touched = true;
+        });
+
+        if (touched) {
+          saveState();
+          populateSelects();
+          renderTasks();
+          renderWorkKpisAndPlatforms();
+          if (!silent && added > 0) {
+            showToast(`Auto-added ${added} recurring task${added > 1 ? 's' : ''} for Today`);
+          }
+        }
+        return added;
+      }
+
       function applyRecurringTemplates(frequency) {
         const list = (state.recurringTemplates || []).filter((rt) => rt.frequency === frequency);
         if (list.length === 0) {
           showToast(`No ${frequency} templates saved yet — click Templates to add some`, 'warn');
           return;
         }
+        const todayStr = getDateStr(0);
+        const weekKey = getCurrentMondayStr();
         let added = 0;
         list.forEach((rt) => {
           const existsPending = state.tasks.some(
-            (t) => !t.completed && t.title.trim().toLowerCase() === rt.title.trim().toLowerCase()
+            (t) => !t.completed && (t.dueDate || todayStr) === todayStr && t.title.trim().toLowerCase() === rt.title.trim().toLowerCase()
           );
           if (!existsPending) {
             state.tasks.unshift({
@@ -5125,21 +5193,25 @@
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
+              dueDate: todayStr,
               completed: false,
               createdAt: Date.now()
             });
+            if (rt.frequency === 'Daily') rt.lastSpawnedDate = todayStr;
+            else rt.lastSpawnedWeek = weekKey;
             added += 1;
           }
         });
 
         if (added > 0) {
           saveState();
+          populateSelects();
           renderTasks();
           renderSkills();
           renderWorkKpisAndPlatforms();
           showToast(`Added ${added} ${frequency.toLowerCase()} task${added > 1 ? 's' : ''} to Today's List`);
         } else {
-          showToast(`All ${frequency.toLowerCase()} tasks are already in your active list`, 'warn');
+          showToast(`All ${frequency.toLowerCase()} tasks are already in Today's list`, 'warn');
         }
       }
 
@@ -6112,7 +6184,9 @@
               platformId: t.platformId,
               priority: t.priority,
               skillId: t.skillId || '',
-              frequency: 'Daily'
+              frequency: 'Daily',
+              lastSpawnedDate: getDateStr(0),
+              lastSpawnedWeek: ''
             });
             saveState();
             renderRecurringTemplates();
@@ -6760,18 +6834,22 @@
           const title = inp.value.trim();
           if (!title) return;
           if (!Array.isArray(state.recurringTemplates)) state.recurringTemplates = [];
+          const freq = document.getElementById('rec-freq-select').value;
           state.recurringTemplates.unshift({
             id: 'rec_' + Date.now(),
             title,
             platformId: document.getElementById('rec-platform-select').value,
             priority: document.getElementById('rec-priority-select').value,
             skillId: document.getElementById('rec-skill-select').value,
-            frequency: document.getElementById('rec-freq-select').value
+            frequency: freq,
+            lastSpawnedDate: '',
+            lastSpawnedWeek: ''
           });
           inp.value = '';
           saveState();
+          autoSyncRecurringTasks(true);
           renderRecurringTemplates();
-          showToast('Recurring template saved');
+          showToast(`Saved ${freq} routine — added to Today & will auto-repeat`);
         });
 
         document.getElementById('recurring-templates-list').addEventListener('click', (e) => {
@@ -6786,6 +6864,7 @@
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
+              dueDate: getDateStr(0),
               completed: false,
               createdAt: Date.now()
             });
@@ -6808,6 +6887,7 @@
         // Immediately resync Focus Timer when switching back to tab or window
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden) {
+            autoSyncRecurringTasks(false);
             updateTimerUI();
             updateWorldClocks();
             renderInterpretingHub();
@@ -6817,6 +6897,7 @@
 
         // Auto-pull on window focus (throttled to avoid request spam) + resync timer
         window.addEventListener('focus', () => {
+          autoSyncRecurringTasks(false);
           updateTimerUI();
           updateWorldClocks();
           const now = Date.now();
@@ -6838,6 +6919,7 @@
           document.getElementById('fx-updated-time').textContent = state.usdRateUpdatedAt;
         }
         bindEvents();
+        autoSyncRecurringTasks(true);
         renderAll();
         ensureTimerTickLoop();
         updateWorldClocks();
