@@ -4014,6 +4014,13 @@
 
 
 
+        const earnMap = {};
+        const hourMap = {};
+        monthEntries.forEach((e) => {
+          earnMap[e.platformId] = (earnMap[e.platformId] || 0) + (Number(e.amount) || 0);
+          hourMap[e.platformId] = (hourMap[e.platformId] || 0) + (Number(e.hours) || 0);
+        });
+
         // Card 4: Today's Tasks
         const totalTasks = state.tasks.length;
         const doneTasks = state.tasks.filter((t) => t.completed).length;
