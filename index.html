@@ -3682,8 +3682,11 @@
       }
 
       function saveState(opts = {}) {
-        state.updatedAt = Date.now();
+        if (!opts.keepTimestamp) {
+          state.updatedAt = Date.now();
+        }
         persistLocal();
+        if (opts.localOnly) return;
         if (!syncUrl) {
           setSyncStatus('local', 'Local');
           return;
@@ -3740,7 +3743,29 @@
           if (data && data.ok) {
             const remoteTime = Number(data.updatedAt || (data.state && data.state.updatedAt) || 0);
             if (data.state && remoteTime > state.updatedAt) {
-              state = normalizeState({ ...data.state, updatedAt: remoteTime });
+              try {
+                localStorage.setItem('essam_hub_pre_pull_backup', JSON.stringify(state));
+              } catch (e) {}
+              const prevLocal = state;
+              const pulled = normalizeState({ ...data.state, updatedAt: remoteTime });
+              // Safety merge: never let a stale remote snapshot wipe local goals/targets/templates
+              const mergeById = (remoteArr, localArr) => {
+                const seen = new Set((remoteArr || []).map((x) => x.id));
+                const extras = (localArr || []).filter((x) => x && x.id && !seen.has(x.id));
+                return [...(remoteArr || []), ...extras];
+              };
+              if ((prevLocal.monthlyGoals || []).length > 0 && (pulled.monthlyGoals || []).length === 0) {
+                pulled.monthlyGoals = prevLocal.monthlyGoals;
+              } else {
+                pulled.monthlyGoals = mergeById(pulled.monthlyGoals, prevLocal.monthlyGoals);
+              }
+              if ((prevLocal.weeklyTargets || []).length > 0 && (pulled.weeklyTargets || []).length === 0) {
+                pulled.weeklyTargets = prevLocal.weeklyTargets;
+              } else {
+                pulled.weeklyTargets = mergeById(pulled.weeklyTargets, prevLocal.weeklyTargets);
+              }
+              pulled.recurringTemplates = mergeById(pulled.recurringTemplates, prevLocal.recurringTemplates);
+              state = pulled;
               applyTheme(state.theme);
               persistLocal();
               autoSyncRecurringTasks(true);
@@ -5431,7 +5456,7 @@
         });
 
         if (touched) {
-          saveState();
+          saveState({ localOnly: true, keepTimestamp: true });
           populateSelects();
           renderTasks();
           renderWorkKpisAndPlatforms();
