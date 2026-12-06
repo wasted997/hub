@@ -1529,9 +1529,9 @@
         </div>
       </section>
 
-      <!-- Automatic Weekly Review Card -->
+      <!-- Automatic Weekly Review Card (Collapsible Dropdown) -->
       <section class="hub-card" aria-label="Weekly Review Summary">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="weekly-review-toggle" class="flex items-center justify-between gap-2 flex-wrap cursor-pointer select-none">
           <div class="flex items-center gap-2.5">
             <div class="icon-badge ib-indigo">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
@@ -1541,7 +1541,7 @@
                 <h2 class="font-display text-[15px] font-bold">Weekly Review</h2>
                 <span id="weekly-range-badge" class="status-chip status-syncing font-mono-num">Last 7 Days</span>
               </div>
-              <p class="text-xs" style="color:var(--text-secondary)">1-minute snapshot of hours, income, best $/hr platform, prayers &amp; habits</p>
+              <p class="text-xs" style="color:var(--text-secondary)">Click to expand snapshot of hours, income, prayers &amp; habits</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -1553,10 +1553,13 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               <span>Copy Summary</span>
             </button>
+            <button id="btn-toggle-weekly-review" type="button" class="icon-action-btn" title="Show / Hide Weekly Review" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="weekly-review-grid">
+        <div id="weekly-review-body" class="weekly-review-grid" style="display:none">
           <div class="weekly-metric-box">
             <span class="text-[11px] font-semibold" style="color:var(--text-secondary)">Weekly Income</span>
             <strong id="wk-income-usd" class="font-mono-num text-lg font-bold" style="color:var(--accent-emerald)">$0.00</strong>
@@ -1585,86 +1588,82 @@
         </div>
       </section>
 
-      <!-- 2-Column Independent Masonry Stack (Zero Dead Gaps) -->
+      <!-- 2-Column Balanced Masonry Stack (Zero Dead Gaps) -->
       <section class="work-masonry">
         <!-- LEFT COLUMN -->
         <div class="masonry-col">
-          <!-- 1. Daily Priority Tasks -->
+          <!-- 0. Monthly Goals & Weekly Targets -->
           <div class="hub-card">
             <div class="flex items-start justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2.5">
-                <div class="icon-badge ib-indigo">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+                <div class="icon-badge ib-amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 </div>
                 <div>
-                  <h2 class="font-display text-[15px] font-bold">Daily Tasks</h2>
-                  <p class="text-xs" style="color:var(--text-secondary)">Schedule tasks by date — automatically filtered to Today</p>
+                  <h2 class="font-display text-[15px] font-bold">Monthly Goals &amp; Weekly Targets</h2>
+                  <p class="text-xs" style="color:var(--text-secondary)">Monthly goals linked to week-by-week targets &amp; daily tasks</p>
                 </div>
               </div>
-              <div class="inline-flex items-center gap-1.5 flex-wrap">
-                <button id="btn-run-daily-templates" type="button" class="ui-btn ui-btn-sm ui-btn-emerald" title="Add all Daily recurring task templates to today's list">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-                  <span>+ Run Daily</span>
-                </button>
-                <button id="btn-open-recurring" type="button" class="ui-btn ui-btn-sm" title="Manage Daily &amp; Weekly recurring task templates">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
-                  <span>Templates</span>
-                  <span id="recurring-count-chip" class="status-chip status-syncing font-mono-num">0</span>
-                </button>
-                <button id="btn-clear-completed" type="button" class="ui-btn ui-btn-sm ui-btn-crimson">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                  <span>Clear Completed</span>
-                </button>
-              </div>
+              <span id="weekly-deadline-chip" class="status-chip status-amber font-mono-num">Ends Sun 11:59 PM</span>
             </div>
 
-            <!-- Clean 2-Row Task Form with Date Picker -->
-            <form id="form-add-task" class="flex flex-col gap-2">
-              <input id="task-title-input" type="text" class="ui-input" placeholder="Add a new task (e.g., Follow up on UPS shipment or VRI shift)..." required />
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="task-platform-select" class="ui-select" aria-label="Platform"></select>
-                <input id="task-date-input" type="date" class="ui-input font-mono-num" aria-label="Task Date" title="Choose the date for this task" />
-                <button type="submit" class="ui-btn ui-btn-primary">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                  <span>Add Task</span>
-                </button>
-              </div>
-            </form>
-
-            <!-- Automatic Date Filter Bar with Live Counts -->
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div id="task-filter-bar" class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" class="filter-pill active" data-task-filter="Today">Today <span id="cnt-task-today" class="pill-count">0</span></button>
-                <button type="button" class="filter-pill" data-task-filter="Tomorrow">Tomorrow <span id="cnt-task-tomorrow" class="pill-count">0</span></button>
-                <button type="button" class="filter-pill" data-task-filter="Upcoming">Upcoming <span id="cnt-task-upcoming" class="pill-count">0</span></button>
-                <button type="button" class="filter-pill" data-task-filter="All">All <span id="cnt-task-all" class="pill-count">0</span></button>
-                <button type="button" class="filter-pill" data-task-filter="Completed">Completed <span id="cnt-task-completed" class="pill-count">0</span></button>
-              </div>
-              <input id="task-filter-date" type="date" class="ui-input font-mono-num" style="width:auto;padding:4px 8px;font-size:11.5px" title="Filter tasks by a specific date" aria-label="Filter by specific date" />
-            </div>
-
-            <div id="task-list" class="scroll-box"></div>
-          </div>
-
-          <!-- 2. Platforms & Monthly Goals -->
-          <div class="hub-card">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2.5">
-                <div class="icon-badge ib-emerald">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <!-- Sub-section A: Monthly Goals -->
+            <div class="p-3 rounded-xl flex flex-col gap-2.5" style="background:var(--bg-elevated);border:1px solid var(--border-subtle)">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-[13px] font-bold">Monthly Goals</span>
+                  <span id="monthly-overall-chip" class="status-chip status-synced font-mono-num">0%</span>
                 </div>
-                <div>
-                  <h2 class="font-display text-[15px] font-bold">Platforms &amp; Monthly Goals</h2>
-                  <p class="text-xs" style="color:var(--text-secondary)">Manage income streams, hourly rates, and auto-summed targets</p>
+                <div class="inline-flex items-center gap-1.5 flex-wrap">
+                  <div id="monthly-view-bar" class="inline-flex items-center gap-1">
+                    <button type="button" class="filter-pill active" data-monthly-view="current">This Month</button>
+                    <button type="button" class="filter-pill" data-monthly-view="history">Past Months</button>
+                  </div>
+                  <select id="monthly-history-select" class="ui-select font-mono-num" style="display:none;width:auto;padding:4px 8px;font-size:11.5px" aria-label="Select Past Month"></select>
                 </div>
               </div>
-              <button id="btn-open-add-platform" type="button" class="ui-btn ui-btn-sm ui-btn-primary">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                <span>Platform</span>
-              </button>
+
+              <form id="form-add-monthly-goal" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input id="mg-title-input" type="text" class="ui-input sm:col-span-6" placeholder="Monthly goal (e.g., 80 Maven units or 20h interpreting)..." required />
+                <input id="mg-target-input" type="number" min="1" step="1" value="10" class="ui-input font-mono-num sm:col-span-2" placeholder="Target" title="Numeric target for this month" required />
+                <input id="mg-unit-input" type="text" value="units" class="ui-input sm:col-span-2" placeholder="Unit" title="Unit (e.g., units, tasks, hrs)" />
+                <button type="submit" class="ui-btn ui-btn-primary sm:col-span-2">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span>Goal</span>
+                </button>
+              </form>
+
+              <div id="monthly-goals-list" class="flex flex-col gap-2"></div>
             </div>
 
-            <div id="platforms-list" class="scroll-box" style="max-height:420px"></div>
+            <!-- Sub-section B: Weekly Targets (Mon -> Sun) -->
+            <div class="p-3 rounded-xl flex flex-col gap-2.5" style="background:var(--bg-elevated);border:1px solid var(--border-subtle)">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-[13px] font-bold">Weekly Targets</span>
+                  <span id="weekly-overall-chip" class="status-chip status-syncing font-mono-num">0%</span>
+                </div>
+                <div id="weekly-view-bar" class="inline-flex items-center gap-1">
+                  <button type="button" class="filter-pill active" data-weekly-view="current">This Week</button>
+                  <button type="button" class="filter-pill" data-weekly-view="history">Past Weeks</button>
+                </div>
+              </div>
+
+              <form id="form-add-weekly-target" class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input id="wt-title-input" type="text" class="ui-input sm:col-span-6" placeholder="This week's target (e.g., Finish 20 Maven units)..." required />
+                  <input id="wt-target-input" type="number" min="1" step="1" value="7" class="ui-input font-mono-num sm:col-span-2" placeholder="Target" title="Numeric target for this week" required />
+                  <input id="wt-unit-input" type="text" value="tasks" class="ui-input sm:col-span-2" placeholder="Unit" title="Unit (e.g., units, tasks)" />
+                  <button type="submit" class="ui-btn ui-btn-emerald sm:col-span-2">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    <span>Target</span>
+                  </button>
+                </div>
+                <select id="wt-monthly-select" class="ui-select" aria-label="Link to Monthly Goal (Optional)"></select>
+              </form>
+
+              <div id="weekly-targets-list" class="flex flex-col gap-2"></div>
+            </div>
           </div>
 
           <!-- 3. Skills & Task-Linked Progress -->
@@ -1702,10 +1701,6 @@
 
             <div id="skills-list" class="scroll-box" style="max-height:480px"></div>
           </div>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="masonry-col">
           <!-- 1. Focus Timer & Shift Calculator -->
           <div class="hub-card">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -1796,47 +1791,90 @@
             </div>
           </div>
 
-          <!-- 2. Platform Quick Notes -->
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="masonry-col">
+          <!-- 1. Daily Priority Tasks -->
           <div class="hub-card">
             <div class="flex items-start justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2.5">
-                <div class="icon-badge ib-blue">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                <div class="icon-badge ib-indigo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
                 </div>
                 <div>
-                  <h2 class="font-display text-[15px] font-bold">Platform Quick Notes</h2>
-                  <p class="text-xs" style="color:var(--text-secondary)">Auto-saved scratchpad per workspace</p>
+                  <h2 class="font-display text-[15px] font-bold">Daily Tasks</h2>
+                  <p class="text-xs" style="color:var(--text-secondary)">Schedule tasks by date — automatically filtered to Today</p>
                 </div>
               </div>
-              <div class="inline-flex items-center gap-1.5">
-                <button id="btn-insert-timestamp" type="button" class="ui-btn ui-btn-sm">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>+ Timestamp</span>
+              <div class="inline-flex items-center gap-1.5 flex-wrap">
+                <button id="btn-run-daily-templates" type="button" class="ui-btn ui-btn-sm ui-btn-emerald" title="Add all Daily recurring task templates to today's list">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                  <span>+ Run Daily</span>
                 </button>
-                <button id="btn-copy-note" type="button" class="ui-btn ui-btn-sm">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <span>Copy</span>
+                <button id="btn-open-recurring" type="button" class="ui-btn ui-btn-sm" title="Manage Daily &amp; Weekly recurring task templates">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                  <span>Templates</span>
+                  <span id="recurring-count-chip" class="status-chip status-syncing font-mono-num">0</span>
+                </button>
+                <button id="btn-clear-completed" type="button" class="ui-btn ui-btn-sm ui-btn-crimson">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  <span>Clear Completed</span>
                 </button>
               </div>
             </div>
 
-            <div id="notes-tabs-bar" class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" class="filter-pill active" data-note-cat="Outlier AI">Outlier AI</button>
-              <button type="button" class="filter-pill" data-note-cat="Maven / CrowdGen">Maven / CrowdGen</button>
-              <button type="button" class="filter-pill" data-note-cat="Upwork & VA">Upwork &amp; VA</button>
-              <button type="button" class="filter-pill" data-note-cat="Translation / Medical">Translation / Medical</button>
-              <button type="button" class="filter-pill" data-note-cat="General">General</button>
+            <!-- Clean 2-Row Task Form with Date Picker -->
+            <form id="form-add-task" class="flex flex-col gap-2">
+              <input id="task-title-input" type="text" class="ui-input" placeholder="Add a new task (e.g., Follow up on UPS shipment or VRI shift)..." required />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="task-platform-select" class="ui-select" aria-label="Platform"></select>
+                <input id="task-date-input" type="date" class="ui-input font-mono-num" aria-label="Task Date" title="Choose the date for this task" />
+                <button type="submit" class="ui-btn ui-btn-primary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span>Add Task</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <select id="task-weekly-select" class="ui-select sm:col-span-3" aria-label="Link to Weekly Target (Optional)"></select>
+                <input id="task-worth-input" type="number" min="1" step="1" value="1" class="ui-input font-mono-num" title="Units/count added to Weekly Target when completed" placeholder="Worth (1)" />
+              </div>
+            </form>
+
+            <!-- Automatic Date Filter Bar with Live Counts -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div id="task-filter-bar" class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" class="filter-pill active" data-task-filter="Today">Today <span id="cnt-task-today" class="pill-count">0</span></button>
+                <button type="button" class="filter-pill" data-task-filter="Tomorrow">Tomorrow <span id="cnt-task-tomorrow" class="pill-count">0</span></button>
+                <button type="button" class="filter-pill" data-task-filter="Upcoming">Upcoming <span id="cnt-task-upcoming" class="pill-count">0</span></button>
+                <button type="button" class="filter-pill" data-task-filter="All">All <span id="cnt-task-all" class="pill-count">0</span></button>
+                <button type="button" class="filter-pill" data-task-filter="Completed">Completed <span id="cnt-task-completed" class="pill-count">0</span></button>
+              </div>
+              <input id="task-filter-date" type="date" class="ui-input font-mono-num" style="width:auto;padding:4px 8px;font-size:11.5px" title="Filter tasks by a specific date" aria-label="Filter by specific date" />
             </div>
 
-            <textarea id="quick-note-textarea" class="ui-textarea" style="min-height:175px;resize:vertical" placeholder="Jot down rubric guidelines, client instructions, task IDs, or quick reminders..."></textarea>
+            <div id="task-list" class="scroll-box"></div>
+          </div>
 
-            <div class="flex items-center justify-between text-xs" style="color:var(--text-secondary)">
-              <span id="note-save-status" class="inline-flex items-center gap-1.5">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Auto-saved</span>
-              </span>
-              <span id="note-char-count" class="font-mono-num">0 chars</span>
+          <!-- 2. Platforms & Monthly Goals -->
+          <div class="hub-card">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2.5">
+                <div class="icon-badge ib-emerald">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                  <h2 class="font-display text-[15px] font-bold">Platforms &amp; Monthly Goals</h2>
+                  <p class="text-xs" style="color:var(--text-secondary)">Manage income streams, hourly rates, and auto-summed targets</p>
+                </div>
+              </div>
+              <button id="btn-open-add-platform" type="button" class="ui-btn ui-btn-sm ui-btn-primary">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Platform</span>
+              </button>
             </div>
+
+            <div id="platforms-list" class="scroll-box" style="max-height:420px"></div>
           </div>
 
           <!-- 3. Log Income / Shift & Recent Entries -->
@@ -2248,16 +2286,12 @@
       <!-- Quick Add Template Form -->
       <form id="form-add-recurring" class="flex flex-col gap-2 p-3 rounded-xl" style="background:var(--bg-elevated);border:1px solid var(--border-subtle)">
         <input id="rec-title-input" type="text" class="ui-input" placeholder="Template task (e.g., Check client handbook, Morning VRI shift)..." required />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <select id="rec-platform-select" class="ui-select" aria-label="Template Platform"></select>
-          <select id="rec-skill-select" class="ui-select" aria-label="Template Linked Skill"></select>
-        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <select id="rec-priority-select" class="ui-select" aria-label="Template Priority">
-            <option value="High">High Priority</option>
-            <option value="Medium" selected>Medium Priority</option>
-            <option value="Low">Low Priority</option>
-          </select>
+          <select id="rec-platform-select" class="ui-select" aria-label="Template Platform"></select>
+          <select id="rec-weekly-select" class="ui-select" aria-label="Link to Weekly Target (Optional)"></select>
+          <input id="rec-worth-input" type="number" min="1" step="1" value="1" class="ui-input font-mono-num" title="Units added to Weekly Target per completion" placeholder="Worth (1)" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <select id="rec-freq-select" class="ui-select" aria-label="Template Frequency">
             <option value="Daily" selected>Daily Routine</option>
             <option value="Weekly">Weekly Routine</option>
@@ -3199,6 +3233,8 @@
           habitReflections: {},
           prayerLogs: {},
           recurringTemplates: [],
+          monthlyGoals: [],
+          weeklyTargets: [],
           interpretingOffsetHours: 7,
           interpretingPlatforms: getDefaultInterpPlatforms(),
           interpretingCustomSlots: {},
@@ -3286,6 +3322,8 @@
                 priority: prio,
                 skillId: t.skillId || '',
                 subtaskId: t.subtaskId || '',
+                weeklyTargetId: t.weeklyTargetId || '',
+                worthUnits: Math.max(1, Number(t.worthUnits) || 1),
                 dueDate: typeof t.dueDate === 'string' && t.dueDate.length >= 10 ? t.dueDate.slice(0, 10) : getDateStr(0),
                 completed: Boolean(t.completed),
                 createdAt: Number(t.createdAt) || Date.now(),
@@ -3443,6 +3481,8 @@
                 platformId: rt.platformId || (out.platforms[0] ? out.platforms[0].id : ''),
                 priority: prio,
                 skillId: rt.skillId || '',
+                weeklyTargetId: rt.weeklyTargetId || '',
+                worthUnits: Math.max(1, Number(rt.worthUnits) || 1),
                 frequency: freq,
                 lastSpawnedDate: typeof rt.lastSpawnedDate === 'string' ? rt.lastSpawnedDate : '',
                 lastSpawnedWeek: typeof rt.lastSpawnedWeek === 'string' ? rt.lastSpawnedWeek : ''
@@ -3512,6 +3552,36 @@
         out.interpretingLoggedDays = normLoggedDays;
 
         // Focus sessions log (additive)
+        const curMonthKey = getDateStr(0).slice(0, 7);
+        out.monthlyGoals = Array.isArray(raw.monthlyGoals)
+          ? raw.monthlyGoals
+              .map((mg, idx) => ({
+                id: mg.id || ('mg_' + idx + '_' + Date.now()),
+                monthKey: typeof mg.monthKey === 'string' && mg.monthKey.length >= 7 ? mg.monthKey.slice(0, 7) : curMonthKey,
+                title: String(mg.title || '').trim(),
+                targetValue: Math.max(1, Number(mg.targetValue) || 1),
+                unit: String(mg.unit || 'units').trim() || 'units',
+                manualProgress: Number(mg.manualProgress) || 0
+              }))
+              .filter((mg) => mg.title !== '')
+          : [];
+
+        const curWeekKey = getCurrentMondayStr();
+        out.weeklyTargets = Array.isArray(raw.weeklyTargets)
+          ? raw.weeklyTargets
+              .map((wt, idx) => ({
+                id: wt.id || ('wt_' + idx + '_' + Date.now()),
+                weekKey: typeof wt.weekKey === 'string' && wt.weekKey.length >= 10 ? wt.weekKey.slice(0, 10) : curWeekKey,
+                title: String(wt.title || '').trim(),
+                targetValue: Math.max(1, Number(wt.targetValue) || 1),
+                unit: String(wt.unit || 'tasks').trim() || 'tasks',
+                monthlyGoalId: String(wt.monthlyGoalId || ''),
+                manualProgress: Number(wt.manualProgress) || 0,
+                carriedFromId: String(wt.carriedFromId || '')
+              }))
+              .filter((wt) => wt.title !== '')
+          : [];
+
         out.focusSessions = Array.isArray(raw.focusSessions)
           ? raw.focusSessions
               .map((fs, idx) => ({
@@ -3571,7 +3641,10 @@
       // UI Filter & View State
       let activeTaskFilter = 'Today';
       let activeTaskSpecificDate = '';
-      let activeNoteCat = 'Outlier AI';
+      let activeMonthlyView = 'current'; // 'current' | 'history'
+      let selectedHistoryMonth = '';
+      let activeWeeklyView = 'current'; // 'current' | 'history'
+      const expandedWeeklyIds = new Set();
       let activeHabitCat = 'All';
       let selectedHabitDate = getDateStr(0);
       let heatmapMode = 'combined'; // 'combined' | 'prayers' | 'habits'
@@ -3904,15 +3977,28 @@
           taskDateInp.value = getDateStr(0);
         }
 
-        ['rec-skill-select'].forEach((sId) => {
-          const skillSel = document.getElementById(sId);
-          if (!skillSel) return;
-          const prevSkill = skillSel.value;
-          skillSel.innerHTML =
-            `<option value="">Link to Skill Goal (Optional)</option>` +
-            state.skills.map((s) => `<option value="${escapeHtml(s.id)}">Goal: ${escapeHtml(s.name)}</option>`).join('');
-          if (prevSkill && state.skills.some((s) => s.id === prevSkill)) skillSel.value = prevSkill;
+        const curWeekKey = getCurrentMondayStr();
+        const curWeekTargets = (state.weeklyTargets || []).filter((wt) => wt.weekKey === curWeekKey);
+        ['task-weekly-select', 'rec-weekly-select'].forEach((wId) => {
+          const wSel = document.getElementById(wId);
+          if (!wSel) return;
+          const prevW = wSel.value;
+          wSel.innerHTML =
+            `<option value="">Link to This Week's Target (Optional)</option>` +
+            curWeekTargets.map((wt) => `<option value="${escapeHtml(wt.id)}">🎯 ${escapeHtml(wt.title)} (${wt.targetValue} ${escapeHtml(wt.unit)})</option>`).join('');
+          if (prevW && curWeekTargets.some((wt) => wt.id === prevW)) wSel.value = prevW;
         });
+
+        const curMonthKey = getDateStr(0).slice(0, 7);
+        const curMonthGoals = (state.monthlyGoals || []).filter((mg) => mg.monthKey === curMonthKey);
+        const wtMonthlySel = document.getElementById('wt-monthly-select');
+        if (wtMonthlySel) {
+          const prevM = wtMonthlySel.value;
+          wtMonthlySel.innerHTML =
+            `<option value="">Link to This Month's Goal (Optional)</option>` +
+            curMonthGoals.map((mg) => `<option value="${escapeHtml(mg.id)}">📅 ${escapeHtml(mg.title)} (${mg.targetValue} ${escapeHtml(mg.unit)})</option>`).join('');
+          if (prevM && curMonthGoals.some((mg) => mg.id === prevM)) wtMonthlySel.value = prevM;
+        }
       }
 
       function renderWorkKpisAndPlatforms() {
@@ -4080,6 +4166,12 @@
                     <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
                       <span class="status-chip ${dateBadgeClass} font-mono-num">${escapeHtml(formatFriendlyDate(dStr))}</span>
                       <span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>
+                      ${(() => {
+                        const wt = t.weeklyTargetId ? (state.weeklyTargets || []).find((x) => x.id === t.weeklyTargetId) : null;
+                        if (!wt) return '';
+                        const w = Math.max(1, Number(t.worthUnits) || 1);
+                        return `<span class="status-chip status-synced">${ICONS.link}<span>${escapeHtml(wt.title)} (+${w})</span></span>`;
+                      })()}
                       ${t.reminderAt && !t.completed
                         ? `<span class="status-chip status-amber font-mono-num">${ICONS.bell}<span>${escapeHtml(t.reminderAt.slice(5).replace('T', ' '))}</span></span>`
                         : ''}
@@ -4168,11 +4260,235 @@
           .join('');
       }
 
-      function renderNotes() {
-        const ta = document.getElementById('quick-note-textarea');
-        const val = state.notes[activeNoteCat] || '';
-        if (document.activeElement !== ta) ta.value = val;
-        document.getElementById('note-char-count').textContent = `${val.length} chars`;
+      function getWeeklyTargetStats(wt) {
+        const linkedTasks = (state.tasks || []).filter((t) => !t.subtaskId && t.weeklyTargetId === wt.id);
+        const doneWorth = linkedTasks
+          .filter((t) => t.completed)
+          .reduce((sum, t) => sum + Math.max(1, Number(t.worthUnits) || 1), 0);
+        const current = Math.max(0, doneWorth + (Number(wt.manualProgress) || 0));
+        const target = Math.max(1, Number(wt.targetValue) || 1);
+        const pct = Math.min(100, Math.round((current / target) * 100));
+        return { linkedTasks, doneWorth, current, target, pct };
+      }
+
+      function getMonthlyGoalStats(mg) {
+        const linkedWeeklies = (state.weeklyTargets || []).filter((wt) => wt.monthlyGoalId === mg.id);
+        const weeklyDone = linkedWeeklies.reduce((sum, wt) => sum + getWeeklyTargetStats(wt).current, 0);
+        const current = Math.max(0, weeklyDone + (Number(mg.manualProgress) || 0));
+        const target = Math.max(1, Number(mg.targetValue) || 1);
+        const pct = Math.min(100, Math.round((current / target) * 100));
+        return { linkedWeeklies, weeklyDone, current, target, pct };
+      }
+
+      function formatMonthLabel(monthKey) {
+        const parts = String(monthKey || '').split('-').map(Number);
+        if (!parts[0] || !parts[1]) return monthKey;
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+        return d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' });
+      }
+
+      function formatWeekRangeLabel(mondayStr) {
+        const sunStr = shiftDateStr(mondayStr, 6);
+        const p1 = mondayStr.split('-').map(Number);
+        const p2 = sunStr.split('-').map(Number);
+        const d1 = new Date(Date.UTC(p1[0], (p1[1] || 1) - 1, p1[2] || 1));
+        const d2 = new Date(Date.UTC(p2[0], (p2[1] || 1) - 1, p2[2] || 1));
+        const s1 = d1.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+        const s2 = d2.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+        return `${s1} – ${s2}`;
+      }
+
+      function updateWeeklyDeadlineChip() {
+        const chip = document.getElementById('weekly-deadline-chip');
+        if (!chip) return;
+        const mondayStr = getCurrentMondayStr();
+        const sundayStr = shiftDateStr(mondayStr, 6);
+        const parts = sundayStr.split('-').map(Number);
+        const deadline = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, 23, 59, 59, 999);
+        const diffMs = Math.max(0, deadline.getTime() - Date.now());
+        const days = Math.floor(diffMs / 86400000);
+        const hrs = Math.floor((diffMs % 86400000) / 3600000);
+        chip.textContent = days > 0 ? `Ends Sun 11:59 PM · ${days}d ${hrs}h left` : `Deadline Today 11:59 PM (${hrs}h left)`;
+      }
+
+      function renderMonthlyAndWeeklyGoals() {
+        updateWeeklyDeadlineChip();
+        const curMonthKey = getDateStr(0).slice(0, 7);
+        const allMonthly = Array.isArray(state.monthlyGoals) ? state.monthlyGoals : [];
+        const pastMonths = Array.from(new Set(allMonthly.filter((mg) => mg.monthKey < curMonthKey).map((mg) => mg.monthKey))).sort().reverse();
+
+        const histSel = document.getElementById('monthly-history-select');
+        const addMonthlyForm = document.getElementById('form-add-monthly-goal');
+        if (activeMonthlyView === 'history') {
+          if (addMonthlyForm) addMonthlyForm.style.display = 'none';
+          if (histSel) {
+            histSel.style.display = pastMonths.length > 0 ? 'inline-block' : 'none';
+            histSel.innerHTML = pastMonths.map((mk) => `<option value="${escapeHtml(mk)}">${escapeHtml(formatMonthLabel(mk))}</option>`).join('');
+            if (!selectedHistoryMonth || !pastMonths.includes(selectedHistoryMonth)) {
+              selectedHistoryMonth = pastMonths[0] || '';
+            }
+            if (selectedHistoryMonth) histSel.value = selectedHistoryMonth;
+          }
+        } else {
+          if (addMonthlyForm) addMonthlyForm.style.display = 'grid';
+          if (histSel) histSel.style.display = 'none';
+        }
+
+        const targetMonthKey = activeMonthlyView === 'history' ? selectedHistoryMonth : curMonthKey;
+        const visibleMonthly = targetMonthKey ? allMonthly.filter((mg) => mg.monthKey === targetMonthKey) : [];
+
+        const mOverallPct = visibleMonthly.length > 0
+          ? Math.round(visibleMonthly.reduce((sum, mg) => sum + getMonthlyGoalStats(mg).pct, 0) / visibleMonthly.length)
+          : 0;
+        const mOverallChip = document.getElementById('monthly-overall-chip');
+        if (mOverallChip) {
+          mOverallChip.textContent = targetMonthKey ? `${formatMonthLabel(targetMonthKey)} · ${mOverallPct}%` : 'No History';
+        }
+
+        const mList = document.getElementById('monthly-goals-list');
+        if (mList) {
+          if (visibleMonthly.length === 0) {
+            mList.innerHTML = activeMonthlyView === 'history'
+              ? `<div class="empty-box">No past monthly goals recorded yet.</div>`
+              : `<div class="empty-box">No monthly goals for ${escapeHtml(formatMonthLabel(curMonthKey))} yet. Add one above to link your weekly targets.</div>`;
+          } else {
+            mList.innerHTML = visibleMonthly.map((mg) => {
+              const st = getMonthlyGoalStats(mg);
+              const reached = st.current >= st.target;
+              return `
+                <div class="sub-item flex flex-col gap-1.5" style="${reached ? 'border-color:rgba(16,185,129,0.45)' : ''}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-display text-[13.5px] font-bold break-words">${escapeHtml(mg.title)}</span>
+                        ${reached ? `<span class="status-chip status-synced">${ICONS.check}<span>Completed</span></span>` : ''}
+                      </div>
+                      <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                        <span class="status-chip status-local font-mono-num">${escapeHtml(formatMonthLabel(mg.monthKey))}</span>
+                        ${st.linkedWeeklies.length > 0 ? `<span class="status-chip status-syncing font-mono-num">${st.linkedWeeklies.length} weekly target${st.linkedWeeklies.length > 1 ? 's' : ''}</span>` : ''}
+                      </div>
+                    </div>
+                    <div class="inline-flex items-center gap-1 flex-shrink-0">
+                      ${activeMonthlyView === 'current' ? `
+                        <button type="button" class="icon-action-btn" data-step-mg="${escapeHtml(mg.id)}" data-delta="-1" title="Decrement">${ICONS.minus}</button>
+                        <button type="button" class="icon-action-btn" style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.35)" data-step-mg="${escapeHtml(mg.id)}" data-delta="1" title="Increment">${ICONS.plus}</button>
+                      ` : ''}
+                      <button type="button" class="icon-action-btn danger" data-del-mg="${escapeHtml(mg.id)}" title="Delete Monthly Goal">${ICONS.x}</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs font-mono-num" style="color:var(--text-secondary)">
+                    <span>${st.current} / ${st.target} ${escapeHtml(mg.unit)}</span>
+                    <span style="color:var(--accent-emerald);font-weight:700">${st.pct}%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${reached ? 'bar-glow-emerald' : 'bar-glow-indigo'}" style="width:${st.pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        // Sub-section B: Weekly Targets
+        const curWeekKey = getCurrentMondayStr();
+        const allWeekly = Array.isArray(state.weeklyTargets) ? state.weeklyTargets : [];
+        const addWeeklyForm = document.getElementById('form-add-weekly-target');
+        if (addWeeklyForm) addWeeklyForm.style.display = activeWeeklyView === 'current' ? 'flex' : 'none';
+
+        const visibleWeekly = activeWeeklyView === 'history'
+          ? allWeekly.filter((wt) => wt.weekKey < curWeekKey).sort((a, b) => b.weekKey.localeCompare(a.weekKey))
+          : allWeekly.filter((wt) => wt.weekKey === curWeekKey);
+
+        const wOverallPct = visibleWeekly.length > 0
+          ? Math.round(visibleWeekly.reduce((sum, wt) => sum + getWeeklyTargetStats(wt).pct, 0) / visibleWeekly.length)
+          : 0;
+        const wOverallChip = document.getElementById('weekly-overall-chip');
+        if (wOverallChip) {
+          wOverallChip.textContent = activeWeeklyView === 'history'
+            ? `${visibleWeekly.length} Archived`
+            : `${formatWeekRangeLabel(curWeekKey)} · ${wOverallPct}%`;
+        }
+
+        const wList = document.getElementById('weekly-targets-list');
+        if (!wList) return;
+
+        if (visibleWeekly.length === 0) {
+          wList.innerHTML = activeWeeklyView === 'history'
+            ? `<div class="empty-box">No past weeks archived yet. Past targets appear here automatically after Sunday 11:59 PM.</div>`
+            : `<div class="empty-box">No weekly targets for ${escapeHtml(formatWeekRangeLabel(curWeekKey))} yet. Add one above and link your daily tasks!</div>`;
+          return;
+        }
+
+        wList.innerHTML = visibleWeekly.map((wt) => {
+          const st = getWeeklyTargetStats(wt);
+          const reached = st.current >= st.target;
+          const isOpen = expandedWeeklyIds.has(wt.id);
+          const parentMonthly = wt.monthlyGoalId ? allMonthly.find((m) => m.id === wt.monthlyGoalId) : null;
+          const isPast = wt.weekKey < curWeekKey;
+          const remaining = Math.max(0, st.target - st.current);
+
+          const linkedTasksHtml = st.linkedTasks.map((t) => {
+            const worth = Math.max(1, Number(t.worthUnits) || 1);
+            return `
+              <div class="subtask-row ${t.completed ? 'is-done' : ''}">
+                <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                  <input type="checkbox" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer flex-shrink-0" data-toggle-task="${escapeHtml(t.id)}" ${t.completed ? 'checked' : ''} />
+                  <span class="truncate ${t.completed ? 'line-through' : ''}" style="${t.completed ? 'color:var(--text-muted)' : ''}">${escapeHtml(t.title)}</span>
+                </label>
+                <div class="inline-flex items-center gap-1.5 flex-shrink-0">
+                  <span class="status-chip status-local font-mono-num">+${worth}</span>
+                  <span class="status-chip status-syncing font-mono-num">${escapeHtml(formatFriendlyDate(t.dueDate || getDateStr(0)))}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="sub-item flex flex-col gap-2" style="${reached ? 'border-color:rgba(16,185,129,0.45)' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-display text-[13.5px] font-bold break-words">${escapeHtml(wt.title)}</span>
+                    ${reached ? `<span class="status-chip status-synced">${ICONS.check}<span>Reached</span></span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                    <span class="status-chip status-local font-mono-num">${escapeHtml(formatWeekRangeLabel(wt.weekKey))}</span>
+                    ${parentMonthly ? `<span class="status-chip status-synced">${ICONS.link}<span>${escapeHtml(parentMonthly.title)}</span></span>` : ''}
+                    ${st.linkedTasks.length > 0 ? `<span class="status-chip status-syncing font-mono-num">${st.linkedTasks.filter((x) => x.completed).length}/${st.linkedTasks.length} tasks</span>` : ''}
+                  </div>
+                </div>
+                <div class="inline-flex items-center gap-1 flex-shrink-0">
+                  ${isPast && !reached ? `<button type="button" class="ui-btn ui-btn-sm ui-btn-emerald" data-carry-wt="${escapeHtml(wt.id)}" title="Carry over remaining ${remaining} ${escapeHtml(wt.unit)} to This Week">Carry Over (${remaining}) →</button>` : ''}
+                  <button type="button" class="icon-action-btn" style="${isOpen ? 'transform:rotate(180deg);border-color:rgba(99,102,241,0.5);color:var(--accent-indigo)' : ''}" data-toggle-wt-panel="${escapeHtml(wt.id)}" title="Show / Hide Linked Tasks">${ICONS.chevronDown}</button>
+                  ${!isPast ? `
+                    <button type="button" class="icon-action-btn" data-step-wt="${escapeHtml(wt.id)}" data-delta="-1" title="Decrement">${ICONS.minus}</button>
+                    <button type="button" class="icon-action-btn" style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.35)" data-step-wt="${escapeHtml(wt.id)}" data-delta="1" title="Increment">${ICONS.plus}</button>
+                  ` : ''}
+                  <button type="button" class="icon-action-btn danger" data-del-wt="${escapeHtml(wt.id)}" title="Delete Weekly Target">${ICONS.x}</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono-num" style="color:var(--text-secondary)">
+                <span>${st.current} / ${st.target} ${escapeHtml(wt.unit)}</span>
+                <span style="color:var(--accent-emerald);font-weight:700">${st.pct}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${reached ? 'bar-glow-emerald' : 'bar-glow-indigo'}" style="width:${st.pct}%"></div>
+              </div>
+
+              <div class="subtask-panel" style="${isOpen ? '' : 'display:none'}">
+                ${linkedTasksHtml || `<div class="text-[11px] px-1" style="color:var(--text-muted)">No tasks linked yet. Add a 1-time task below or link a Daily Task!</div>`}
+                ${!isPast ? `
+                  <form class="flex items-center gap-1.5 mt-1" data-add-wt-task-form="${escapeHtml(wt.id)}">
+                    <input type="text" class="ui-input" style="padding:5px 9px;font-size:0.75rem" placeholder="Add 1-time task for this target..." required />
+                    <input type="number" min="1" step="1" value="1" class="ui-input font-mono-num" style="width:62px;padding:5px 7px;font-size:0.75rem" title="Units worth" />
+                    <button type="submit" class="ui-btn ui-btn-sm ui-btn-primary" style="padding:5px 9px" title="Add Task">${ICONS.plus}</button>
+                  </form>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       function renderEntries() {
@@ -5086,17 +5402,17 @@
         container.innerHTML = filtered
           .map((rt) => {
             const plat = getPlatform(rt.platformId);
-            const skill = rt.skillId ? state.skills.find((sk) => sk.id === rt.skillId) : null;
+            const wt = rt.weeklyTargetId ? (state.weeklyTargets || []).find((w) => w.id === rt.weeklyTargetId) : null;
             const freqClass = rt.frequency === 'Daily' ? 'status-synced' : 'status-syncing';
+            const worth = Math.max(1, Number(rt.worthUnits) || 1);
             return `
               <div class="sub-item flex items-center justify-between gap-2">
                 <div class="min-w-0 flex-1">
                   <div class="text-[13px] font-semibold break-words">${escapeHtml(rt.title)}</div>
                   <div class="flex items-center gap-1.5 flex-wrap mt-1">
                     <span class="status-chip ${freqClass}">${escapeHtml(rt.frequency)}</span>
-                    <span class="status-chip status-local">${escapeHtml(rt.priority)}</span>
                     <span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>
-                    ${skill ? `<span class="status-chip status-synced">${ICONS.link}<span>${escapeHtml(skill.name)}</span></span>` : ''}
+                    ${wt ? `<span class="status-chip status-synced">${ICONS.link}<span>${escapeHtml(wt.title)} (+${worth})</span></span>` : ''}
                   </div>
                 </div>
                 <div class="inline-flex items-center gap-1.5 flex-shrink-0">
@@ -5141,6 +5457,9 @@
           });
 
           if (!alreadyExistsToday) {
+            const validWt = rt.weeklyTargetId && (state.weeklyTargets || []).some((w) => w.id === rt.weeklyTargetId && w.weekKey === weekKey)
+              ? rt.weeklyTargetId
+              : '';
             state.tasks.unshift({
               id: 'task_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               title: rt.title,
@@ -5148,6 +5467,8 @@
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
+              weeklyTargetId: validWt,
+              worthUnits: Math.max(1, Number(rt.worthUnits) || 1),
               dueDate: todayStr,
               completed: false,
               createdAt: Date.now()
@@ -5186,6 +5507,9 @@
             (t) => !t.completed && (t.dueDate || todayStr) === todayStr && t.title.trim().toLowerCase() === rt.title.trim().toLowerCase()
           );
           if (!existsPending) {
+            const validWt = rt.weeklyTargetId && (state.weeklyTargets || []).some((w) => w.id === rt.weeklyTargetId && w.weekKey === weekKey)
+              ? rt.weeklyTargetId
+              : '';
             state.tasks.unshift({
               id: 'task_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               title: rt.title,
@@ -5193,6 +5517,8 @@
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
+              weeklyTargetId: validWt,
+              worthUnits: Math.max(1, Number(rt.worthUnits) || 1),
               dueDate: todayStr,
               completed: false,
               createdAt: Date.now()
@@ -5581,7 +5907,7 @@
         renderTasks();
         renderRecurringTemplates();
         renderSkills();
-        renderNotes();
+        renderMonthlyAndWeeklyGoals();
         renderEntries();
         syncTimerModeControlsUI();
         updateTimerUI();
@@ -6096,6 +6422,9 @@
           if (!title) return;
           const dueDate = document.getElementById('task-date-input').value || getDateStr(0);
 
+          const weeklyTargetId = document.getElementById('task-weekly-select').value;
+          const worthUnits = Math.max(1, Number(document.getElementById('task-worth-input').value) || 1);
+
           state.tasks.unshift({
             id: 'task_' + Date.now(),
             title,
@@ -6103,14 +6432,18 @@
             priority: 'Medium',
             skillId: '',
             subtaskId: '',
+            weeklyTargetId,
+            worthUnits,
             dueDate,
             completed: false,
             createdAt: Date.now()
           });
           input.value = '';
+          document.getElementById('task-worth-input').value = '1';
           saveState();
           populateSelects();
           renderTasks();
+          renderMonthlyAndWeeklyGoals();
           renderWorkKpisAndPlatforms();
           showToast(`Task scheduled for ${formatFriendlyDate(dueDate)}`);
         });
@@ -6162,6 +6495,7 @@
             saveState();
             populateSelects();
             renderTasks();
+            renderMonthlyAndWeeklyGoals();
             renderSkills();
             renderWorkKpisAndPlatforms();
             return;
@@ -6184,6 +6518,8 @@
               platformId: t.platformId,
               priority: t.priority,
               skillId: t.skillId || '',
+              weeklyTargetId: t.weeklyTargetId || '',
+              worthUnits: Math.max(1, Number(t.worthUnits) || 1),
               frequency: 'Daily',
               lastSpawnedDate: getDateStr(0),
               lastSpawnedWeek: ''
@@ -6202,7 +6538,9 @@
           if (del) {
             state.tasks = state.tasks.filter((x) => x.id !== del.dataset.delTask);
             saveState();
+            populateSelects();
             renderTasks();
+            renderMonthlyAndWeeklyGoals();
             renderSkills();
             renderWorkKpisAndPlatforms();
           }
@@ -6318,38 +6656,210 @@
           renderAll();
         });
 
-        // Platform Quick Notes
-        document.getElementById('notes-tabs-bar').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-note-cat]');
+        // Monthly Goals & Weekly Targets Controls
+        document.getElementById('monthly-view-bar').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-monthly-view]');
           if (!btn) return;
-          activeNoteCat = btn.dataset.noteCat;
-          document.querySelectorAll('#notes-tabs-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
-          renderNotes();
+          activeMonthlyView = btn.dataset.monthlyView;
+          document.querySelectorAll('#monthly-view-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMonthlyAndWeeklyGoals();
         });
 
-        document.getElementById('quick-note-textarea').addEventListener('input', (e) => {
-          state.notes[activeNoteCat] = e.target.value;
-          document.getElementById('note-char-count').textContent = `${e.target.value.length} chars`;
+        document.getElementById('monthly-history-select').addEventListener('change', (e) => {
+          selectedHistoryMonth = e.target.value;
+          renderMonthlyAndWeeklyGoals();
+        });
+
+        document.getElementById('form-add-monthly-goal').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('mg-title-input');
+          const title = inp.value.trim();
+          if (!title) return;
+          if (!Array.isArray(state.monthlyGoals)) state.monthlyGoals = [];
+          state.monthlyGoals.unshift({
+            id: 'mg_' + Date.now(),
+            monthKey: getDateStr(0).slice(0, 7),
+            title,
+            targetValue: Math.max(1, Number(document.getElementById('mg-target-input').value) || 10),
+            unit: document.getElementById('mg-unit-input').value.trim() || 'units',
+            manualProgress: 0
+          });
+          inp.value = '';
           saveState();
+          populateSelects();
+          renderMonthlyAndWeeklyGoals();
+          showToast('Monthly Goal added');
         });
 
-        document.getElementById('btn-insert-timestamp').addEventListener('click', () => {
-          const ta = document.getElementById('quick-note-textarea');
-          const stamp = `[${new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}] `;
-          ta.value = (ta.value ? ta.value + '\n' : '') + stamp;
-          state.notes[activeNoteCat] = ta.value;
-          saveState();
-          renderNotes();
-          ta.focus();
-        });
-
-        document.getElementById('btn-copy-note').addEventListener('click', () => {
-          const text = state.notes[activeNoteCat] || '';
-          if (!text.trim()) {
-            showToast('Note is empty', 'warn');
+        document.getElementById('monthly-goals-list').addEventListener('click', (e) => {
+          const stepBtn = e.target.closest('[data-step-mg]');
+          if (stepBtn) {
+            const mg = (state.monthlyGoals || []).find((x) => x.id === stepBtn.dataset.stepMg);
+            if (!mg) return;
+            const delta = Number(stepBtn.dataset.delta) || 0;
+            const st = getMonthlyGoalStats(mg);
+            if (st.weeklyDone + (Number(mg.manualProgress) || 0) + delta >= 0) {
+              mg.manualProgress = (Number(mg.manualProgress) || 0) + delta;
+              saveState();
+              renderMonthlyAndWeeklyGoals();
+            }
             return;
           }
-          if (copyTextToClipboard(text)) showToast('Note copied to clipboard');
+          const delBtn = e.target.closest('[data-del-mg]');
+          if (delBtn) {
+            const id = delBtn.dataset.delMg;
+            state.monthlyGoals = (state.monthlyGoals || []).filter((x) => x.id !== id);
+            (state.weeklyTargets || []).forEach((wt) => { if (wt.monthlyGoalId === id) wt.monthlyGoalId = ''; });
+            saveState();
+            populateSelects();
+            renderMonthlyAndWeeklyGoals();
+            showToast('Monthly Goal removed');
+          }
+        });
+
+        document.getElementById('weekly-view-bar').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-weekly-view]');
+          if (!btn) return;
+          activeWeeklyView = btn.dataset.weeklyView;
+          document.querySelectorAll('#weekly-view-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMonthlyAndWeeklyGoals();
+        });
+
+        document.getElementById('form-add-weekly-target').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('wt-title-input');
+          const title = inp.value.trim();
+          if (!title) return;
+          if (!Array.isArray(state.weeklyTargets)) state.weeklyTargets = [];
+          const newId = 'wt_' + Date.now();
+          state.weeklyTargets.unshift({
+            id: newId,
+            weekKey: getCurrentMondayStr(),
+            title,
+            targetValue: Math.max(1, Number(document.getElementById('wt-target-input').value) || 7),
+            unit: document.getElementById('wt-unit-input').value.trim() || 'tasks',
+            monthlyGoalId: document.getElementById('wt-monthly-select').value || '',
+            manualProgress: 0,
+            carriedFromId: ''
+          });
+          expandedWeeklyIds.add(newId);
+          inp.value = '';
+          saveState();
+          populateSelects();
+          renderMonthlyAndWeeklyGoals();
+          showToast('Weekly Target added');
+        });
+
+        document.getElementById('weekly-targets-list').addEventListener('click', (e) => {
+          const togglePanel = e.target.closest('[data-toggle-wt-panel]');
+          if (togglePanel) {
+            const id = togglePanel.dataset.toggleWtPanel;
+            if (expandedWeeklyIds.has(id)) expandedWeeklyIds.delete(id);
+            else expandedWeeklyIds.add(id);
+            renderMonthlyAndWeeklyGoals();
+            return;
+          }
+
+          const toggleTask = e.target.closest('[data-toggle-task]');
+          if (toggleTask) {
+            const t = state.tasks.find((x) => x.id === toggleTask.dataset.toggleTask);
+            if (!t) return;
+            t.completed = !t.completed;
+            if (t.completed) triggerTaskCelebration(t.title, toggleTask);
+            saveState();
+            populateSelects();
+            renderTasks();
+            renderMonthlyAndWeeklyGoals();
+            renderWorkKpisAndPlatforms();
+            return;
+          }
+
+          const carryBtn = e.target.closest('[data-carry-wt]');
+          if (carryBtn) {
+            const oldWt = (state.weeklyTargets || []).find((x) => x.id === carryBtn.dataset.carryWt);
+            if (!oldWt) return;
+            const st = getWeeklyTargetStats(oldWt);
+            const rem = Math.max(1, st.target - st.current);
+            const newId = 'wt_' + Date.now();
+            state.weeklyTargets.unshift({
+              id: newId,
+              weekKey: getCurrentMondayStr(),
+              title: oldWt.title,
+              targetValue: rem,
+              unit: oldWt.unit,
+              monthlyGoalId: oldWt.monthlyGoalId || '',
+              manualProgress: 0,
+              carriedFromId: oldWt.id
+            });
+            activeWeeklyView = 'current';
+            document.querySelectorAll('#weekly-view-bar .filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.weeklyView === 'current'));
+            expandedWeeklyIds.add(newId);
+            saveState();
+            populateSelects();
+            renderMonthlyAndWeeklyGoals();
+            showToast(`Carried over ${rem} ${oldWt.unit} to This Week`);
+            return;
+          }
+
+          const stepBtn = e.target.closest('[data-step-wt]');
+          if (stepBtn) {
+            const wt = (state.weeklyTargets || []).find((x) => x.id === stepBtn.dataset.stepWt);
+            if (!wt) return;
+            const delta = Number(stepBtn.dataset.delta) || 0;
+            const st = getWeeklyTargetStats(wt);
+            if (st.doneWorth + (Number(wt.manualProgress) || 0) + delta >= 0) {
+              wt.manualProgress = (Number(wt.manualProgress) || 0) + delta;
+              saveState();
+              renderMonthlyAndWeeklyGoals();
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-del-wt]');
+          if (delBtn) {
+            const id = delBtn.dataset.delWt;
+            state.weeklyTargets = (state.weeklyTargets || []).filter((x) => x.id !== id);
+            (state.tasks || []).forEach((t) => { if (t.weeklyTargetId === id) t.weeklyTargetId = ''; });
+            saveState();
+            populateSelects();
+            renderTasks();
+            renderMonthlyAndWeeklyGoals();
+            showToast('Weekly Target removed');
+          }
+        });
+
+        document.getElementById('weekly-targets-list').addEventListener('submit', (e) => {
+          const form = e.target.closest('[data-add-wt-task-form]');
+          if (!form) return;
+          e.preventDefault();
+          const wtId = form.dataset.addWtTaskForm;
+          const wt = (state.weeklyTargets || []).find((x) => x.id === wtId);
+          if (!wt) return;
+          const titleInp = form.querySelector('input[type="text"]');
+          const worthInp = form.querySelector('input[type="number"]');
+          const title = titleInp ? titleInp.value.trim() : '';
+          if (!title) return;
+          const worthUnits = Math.max(1, Number(worthInp ? worthInp.value : 1) || 1);
+          state.tasks.unshift({
+            id: 'task_' + Date.now(),
+            title,
+            platformId: state.platforms[0] ? state.platforms[0].id : '',
+            priority: 'Medium',
+            skillId: '',
+            subtaskId: '',
+            weeklyTargetId: wt.id,
+            worthUnits,
+            dueDate: getDateStr(0),
+            completed: false,
+            createdAt: Date.now()
+          });
+          expandedWeeklyIds.add(wt.id);
+          if (titleInp) titleInp.value = '';
+          saveState();
+          populateSelects();
+          renderTasks();
+          renderMonthlyAndWeeklyGoals();
+          showToast(`Added 1-time task under "${wt.title}"`);
         });
 
         // Skills & Sub-tasks CRUD
@@ -6778,7 +7288,18 @@
           saveState();
         });
 
-        // Weekly Review Card Controls
+        // Weekly Review Card Controls (Collapsible Dropdown)
+        document.getElementById('weekly-review-toggle').addEventListener('click', (e) => {
+          if (e.target.closest('#weekly-window-bar') || e.target.closest('#btn-copy-weekly')) return;
+          const body = document.getElementById('weekly-review-body');
+          const btn = document.getElementById('btn-toggle-weekly-review');
+          if (!body || !btn) return;
+          const isHidden = body.style.display === 'none';
+          body.style.display = isHidden ? 'grid' : 'none';
+          btn.style.transform = isHidden ? 'rotate(180deg)' : '';
+          btn.setAttribute('aria-expanded', String(isHidden));
+        });
+
         document.getElementById('weekly-window-bar').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-weekly-mode]');
           if (!btn) return;
@@ -6839,8 +7360,10 @@
             id: 'rec_' + Date.now(),
             title,
             platformId: document.getElementById('rec-platform-select').value,
-            priority: document.getElementById('rec-priority-select').value,
-            skillId: document.getElementById('rec-skill-select').value,
+            priority: 'Medium',
+            skillId: '',
+            weeklyTargetId: document.getElementById('rec-weekly-select').value || '',
+            worthUnits: Math.max(1, Number(document.getElementById('rec-worth-input').value) || 1),
             frequency: freq,
             lastSpawnedDate: '',
             lastSpawnedWeek: ''
@@ -6857,6 +7380,10 @@
           if (runBtn) {
             const rt = (state.recurringTemplates || []).find((x) => x.id === runBtn.dataset.runSingleRec);
             if (!rt) return;
+            const curWk = getCurrentMondayStr();
+            const validWt = rt.weeklyTargetId && (state.weeklyTargets || []).some((w) => w.id === rt.weeklyTargetId && w.weekKey === curWk)
+              ? rt.weeklyTargetId
+              : '';
             state.tasks.unshift({
               id: 'task_' + Date.now(),
               title: rt.title,
@@ -6864,6 +7391,8 @@
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
+              weeklyTargetId: validWt,
+              worthUnits: Math.max(1, Number(rt.worthUnits) || 1),
               dueDate: getDateStr(0),
               completed: false,
               createdAt: Date.now()
