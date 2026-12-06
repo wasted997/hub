@@ -1467,33 +1467,66 @@
           </div>
         </div>
 
-        <!-- Card 3: Effective Hourly Rate -->
-        <div class="kpi-card">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="icon-badge ib-indigo">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <!-- Card 3: Compact Focus Timer -->
+        <div class="kpi-card" style="gap:10px">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="icon-badge ib-amber" style="width:30px;height:30px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
               </div>
-              <div>
-                <div class="font-display text-sm font-bold leading-tight">Effective Hourly Rate</div>
-                <div class="text-xs" style="color:var(--text-secondary)">Average return per hour</div>
-              </div>
+              <div class="font-display text-sm font-bold leading-tight">Focus Timer</div>
             </div>
+            <span id="timer-mode-caption" class="status-chip status-local font-mono-num">Ready</span>
           </div>
 
-          <div class="flex flex-col gap-2">
-            <div class="font-mono-num text-2xl font-bold tracking-tight">
-              <span id="kpi-hourly-rate">$0.00</span>
-              <span class="text-sm font-medium" style="color:var(--text-secondary)">/ hr</span>
+          <!-- Duration Presets + Custom Minutes + Target -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <div id="timer-presets-row" class="inline-flex items-center gap-1">
+                <button type="button" class="filter-pill active font-mono-num" style="padding:3px 8px;font-size:11px" data-pomo-mins="25">25m</button>
+                <button type="button" class="filter-pill font-mono-num" style="padding:3px 8px;font-size:11px" data-pomo-mins="50">50m</button>
+              </div>
+              <div class="inline-flex items-center gap-1 flex-1 min-w-0">
+                <input id="timer-custom-mins" type="number" min="1" max="360" step="1" value="25" class="ui-input font-mono-num" style="padding:3px 7px;font-size:11.5px;width:62px" title="Custom focus minutes" aria-label="Custom minutes" />
+                <span class="text-[11px]" style="color:var(--text-muted)">min</span>
+              </div>
+            </div>
+            <select id="timer-target-select" class="ui-select" style="padding:5px 8px;font-size:11.5px" aria-label="Timer Target (Pure Focus, Platform, Skill, or Task)"></select>
+          </div>
+
+          <!-- Compact Countdown + Progress Bar -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <div id="timer-display" class="font-mono-num text-2xl font-bold tracking-tight">25:00</div>
+              <div id="timer-est-value" class="font-mono-num text-[11px] font-semibold truncate" style="color:var(--accent-emerald)">Pure Focus · 0m</div>
             </div>
             <div class="bar-track">
-              <div id="kpi-rate-bar" class="bar-fill bar-glow-indigo" style="width:0%"></div>
+              <div id="timer-bar-fg" class="bar-fill bar-glow-indigo" style="width:0%"></div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 text-xs pt-1" style="color:var(--text-secondary)">
-            <span>Top Platform</span>
-            <span id="kpi-top-platform" class="status-chip status-synced">No data yet</span>
+          <!-- Compact Controls -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btn-timer-start" type="button" class="ui-btn ui-btn-sm ui-btn-emerald" style="flex:1">Start</button>
+            <button id="btn-timer-pause" type="button" class="ui-btn ui-btn-sm">Pause</button>
+            <button id="btn-timer-reset" type="button" class="ui-btn ui-btn-sm">Reset</button>
+            <button id="btn-timer-stop-save" type="button" class="ui-btn ui-btn-sm ui-btn-primary" title="Stop &amp; Save session">Save</button>
+          </div>
+
+          <!-- Focus Totals (Visible ONLY when timer is stopped/paused, hidden while running) -->
+          <div id="focus-stats-strip" class="focus-stats-strip" style="padding:6px 8px;gap:6px">
+            <div>
+              <div class="text-[9.5px] font-semibold uppercase tracking-wide" style="color:var(--text-muted)">Today's Focus</div>
+              <div id="focus-today-total" class="font-mono-num text-xs font-bold" style="color:var(--accent-emerald)">0m</div>
+            </div>
+            <div>
+              <div class="text-[9.5px] font-semibold uppercase tracking-wide" style="color:var(--text-muted)">All-Time Total</div>
+              <div id="focus-alltime-total" class="font-mono-num text-xs font-bold" style="color:var(--text-primary)">0m · 0</div>
+            </div>
+            <div id="focus-linked-row" class="col-span-2 pt-1 text-[10.5px] font-mono-num flex items-center justify-between gap-2" style="display:none;border-top:1px dashed var(--border-subtle);color:var(--text-secondary)">
+              <span id="focus-linked-name" class="truncate"></span>
+              <span id="focus-linked-total" class="font-bold flex-shrink-0" style="color:var(--accent-indigo)">0m total</span>
+            </div>
           </div>
         </div>
 
@@ -1643,23 +1676,27 @@
                   <span class="font-display text-[13px] font-bold">Weekly Targets</span>
                   <span id="weekly-overall-chip" class="status-chip status-syncing font-mono-num">0%</span>
                 </div>
-                <div id="weekly-view-bar" class="inline-flex items-center gap-1">
+                <div id="weekly-view-bar" class="inline-flex items-center gap-1 flex-wrap">
                   <button type="button" class="filter-pill active" data-weekly-view="current">This Week</button>
+                  <button type="button" class="filter-pill" data-weekly-view="next">Next Week</button>
                   <button type="button" class="filter-pill" data-weekly-view="history">Past Weeks</button>
                 </div>
               </div>
 
               <form id="form-add-weekly-target" class="flex flex-col gap-2">
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                  <input id="wt-title-input" type="text" class="ui-input sm:col-span-6" placeholder="This week's target (e.g., Finish 20 Maven units)..." required />
-                  <input id="wt-target-input" type="number" min="1" step="1" value="7" class="ui-input font-mono-num sm:col-span-2" placeholder="Target" title="Numeric target for this week" required />
+                  <input id="wt-title-input" type="text" class="ui-input sm:col-span-6" placeholder="Weekly target (e.g., Finish 20 Maven units)..." required />
+                  <input id="wt-target-input" type="number" min="1" step="1" value="7" class="ui-input font-mono-num sm:col-span-2" placeholder="Target" title="Numeric target for that week" required />
                   <input id="wt-unit-input" type="text" value="tasks" class="ui-input sm:col-span-2" placeholder="Unit" title="Unit (e.g., units, tasks)" />
                   <button type="submit" class="ui-btn ui-btn-emerald sm:col-span-2">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                     <span>Target</span>
                   </button>
                 </div>
-                <select id="wt-monthly-select" class="ui-select" aria-label="Link to Monthly Goal (Optional)"></select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select id="wt-week-select" class="ui-select font-mono-num" aria-label="Target Week"></select>
+                  <select id="wt-monthly-select" class="ui-select" aria-label="Link to Monthly Goal (Optional)"></select>
+                </div>
               </form>
 
               <div id="weekly-targets-list" class="flex flex-col gap-2"></div>
@@ -1701,96 +1738,6 @@
 
             <div id="skills-list" class="scroll-box" style="max-height:480px"></div>
           </div>
-          <!-- 1. Focus Timer & Shift Calculator -->
-          <div class="hub-card">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2.5">
-                <div class="icon-badge ib-amber">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
-                </div>
-                <div>
-                  <h2 class="font-display text-[15px] font-bold">Focus Timer &amp; Shift Calculator</h2>
-                  <p class="text-xs" style="color:var(--text-secondary)">Keeps counting accurately in background tabs &amp; across workspaces</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mode Toggle -->
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
-              <button id="btn-mode-pomo" type="button" class="ui-btn ui-btn-primary">Pomodoro (Countdown)</button>
-              <button id="btn-mode-shift" type="button" class="ui-btn border-0 bg-transparent">Open Shift (Count-Up)</button>
-            </div>
-
-            <!-- Preset Pills & Unified Smart Target Select -->
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div id="timer-presets-row" class="inline-flex items-center gap-1.5">
-                <button type="button" class="filter-pill active font-mono-num" data-pomo-mins="25">25m</button>
-                <button type="button" class="filter-pill font-mono-num" data-pomo-mins="50">50m</button>
-                <button type="button" class="filter-pill font-mono-num" data-pomo-mins="90">90m</button>
-              </div>
-              <div class="flex-1 min-w-[200px]">
-                <select id="timer-target-select" class="ui-select" aria-label="Timer Target (Pure Focus, Platform, Skill, or Task)"></select>
-              </div>
-            </div>
-
-            <!-- Sleek 156px Circular SVG Progress Ring -->
-            <div class="flex flex-col items-center gap-2 py-2 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
-              <div class="timer-ring-container">
-                <svg class="timer-ring-svg" viewBox="0 0 156 156">
-                  <defs>
-                    <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#6366f1" />
-                      <stop offset="100%" stop-color="#10b981" />
-                    </linearGradient>
-                  </defs>
-                  <circle class="timer-ring-bg" cx="78" cy="78" r="68" />
-                  <circle id="timer-ring-fg" class="timer-ring-fg" cx="78" cy="78" r="68" stroke-dasharray="427.26" stroke-dashoffset="0" />
-                </svg>
-                <div class="timer-ring-center">
-                  <div id="timer-display" class="font-mono-num text-2xl font-bold tracking-tight">25:00</div>
-                  <div id="timer-mode-caption" class="text-[11px] font-semibold mt-0.5" style="color:var(--text-muted)">Ready</div>
-                </div>
-              </div>
-              <div id="timer-est-value" class="font-mono-num text-xs font-bold" style="color:var(--accent-emerald)">$0.00 · 0.00h</div>
-            </div>
-
-            <!-- Timer Action Controls -->
-            <div class="flex items-center justify-center gap-2 flex-wrap">
-              <button id="btn-timer-start" type="button" class="ui-btn ui-btn-emerald">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                <span>Start</span>
-              </button>
-              <button id="btn-timer-pause" type="button" class="ui-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                <span>Pause</span>
-              </button>
-              <button id="btn-timer-reset" type="button" class="ui-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>Reset</span>
-              </button>
-              <button id="btn-timer-stop-save" type="button" class="ui-btn ui-btn-primary" title="Stop timer and automatically save time (Income + Hours for Platforms, Focus Time Only for Skills/Tasks/Pure Focus)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-                <span>Stop &amp; Save</span>
-              </button>
-            </div>
-
-            <!-- Total Focus Time Tracker Strip -->
-            <div class="focus-stats-strip">
-              <div>
-                <div class="text-[10.5px] font-semibold uppercase tracking-wide" style="color:var(--text-muted)">Today's Focus</div>
-                <div id="focus-today-total" class="font-mono-num text-sm font-bold" style="color:var(--accent-emerald)">0m</div>
-              </div>
-              <div>
-                <div class="text-[10.5px] font-semibold uppercase tracking-wide" style="color:var(--text-muted)">All-Time Total</div>
-                <div id="focus-alltime-total" class="font-mono-num text-sm font-bold" style="color:var(--text-primary)">0m · 0 sessions</div>
-              </div>
-              <div id="focus-linked-row" class="col-span-2 pt-1.5 text-[11px] font-mono-num flex items-center justify-between gap-2" style="display:none;border-top:1px dashed var(--border-subtle);color:var(--text-secondary)">
-                <span id="focus-linked-name" class="truncate"></span>
-                <span id="focus-linked-total" class="font-bold flex-shrink-0" style="color:var(--accent-indigo)">0m total</span>
-              </div>
-            </div>
-          </div>
-
         </div>
 
         <!-- RIGHT COLUMN -->
@@ -3318,7 +3265,7 @@
               return {
                 id: t.id || ('task_' + i + '_' + Date.now()),
                 title: String(t.title || ''),
-                platformId: t.platformId || (out.platforms[0] ? out.platforms[0].id : ''),
+                platformId: typeof t.platformId === 'string' ? t.platformId : '',
                 priority: prio,
                 skillId: t.skillId || '',
                 subtaskId: t.subtaskId || '',
@@ -3478,7 +3425,7 @@
               return {
                 id: rt.id || ('rec_' + i + '_' + Date.now()),
                 title: String(rt.title || '').trim(),
-                platformId: rt.platformId || (out.platforms[0] ? out.platforms[0].id : ''),
+                platformId: typeof rt.platformId === 'string' ? rt.platformId : '',
                 priority: prio,
                 skillId: rt.skillId || '',
                 weeklyTargetId: rt.weeklyTargetId || '',
@@ -3669,8 +3616,9 @@
           if (!raw) return;
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
-            timerState.mode = parsed.mode === 'shift' ? 'shift' : 'pomodoro';
-            timerState.pomoMinutes = [25, 50, 90].includes(Number(parsed.pomoMinutes)) ? Number(parsed.pomoMinutes) : 25;
+            timerState.mode = 'pomodoro';
+            const pm = Number(parsed.pomoMinutes);
+            timerState.pomoMinutes = pm >= 1 && pm <= 360 ? Math.round(pm) : 25;
             if (typeof parsed.targetValue === 'string') {
               timerState.targetValue = parsed.targetValue;
             } else if (typeof parsed.platformId === 'string' && parsed.platformId) {
@@ -3938,12 +3886,18 @@
         platIds.forEach((elId) => {
           const sel = document.getElementById(elId);
           if (!sel) return;
+          const isOptional = elId !== 'entry-platform-select';
           const prev = sel.value;
-          sel.innerHTML = state.platforms
+          const optsHtml = state.platforms
             .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} ($${Number(p.rate).toFixed(1)}/hr)</option>`)
             .join('');
+          sel.innerHTML = isOptional
+            ? `<option value="">General / No Platform</option>` + optsHtml
+            : optsHtml;
           if (prev && state.platforms.some((p) => p.id === prev)) {
             sel.value = prev;
+          } else if (isOptional) {
+            sel.value = '';
           }
         });
 
@@ -3978,15 +3932,33 @@
         }
 
         const curWeekKey = getCurrentMondayStr();
-        const curWeekTargets = (state.weeklyTargets || []).filter((wt) => wt.weekKey === curWeekKey);
+        const nextWeekKey = shiftDateStr(curWeekKey, 7);
+
+        const wtWeekSel = document.getElementById('wt-week-select');
+        if (wtWeekSel) {
+          const prevWk = wtWeekSel.value;
+          wtWeekSel.innerHTML =
+            `<option value="${escapeHtml(curWeekKey)}">This Week (${escapeHtml(formatWeekRangeLabel(curWeekKey))})</option>` +
+            `<option value="${escapeHtml(nextWeekKey)}">Next Week (${escapeHtml(formatWeekRangeLabel(nextWeekKey))})</option>`;
+          if (prevWk === curWeekKey || prevWk === nextWeekKey) {
+            wtWeekSel.value = prevWk;
+          } else {
+            wtWeekSel.value = activeWeeklyView === 'next' ? nextWeekKey : curWeekKey;
+          }
+        }
+
+        const activeWeekTargets = (state.weeklyTargets || []).filter((wt) => wt.weekKey === curWeekKey || wt.weekKey === nextWeekKey);
         ['task-weekly-select', 'rec-weekly-select'].forEach((wId) => {
           const wSel = document.getElementById(wId);
           if (!wSel) return;
           const prevW = wSel.value;
           wSel.innerHTML =
-            `<option value="">Link to This Week's Target (Optional)</option>` +
-            curWeekTargets.map((wt) => `<option value="${escapeHtml(wt.id)}">🎯 ${escapeHtml(wt.title)} (${wt.targetValue} ${escapeHtml(wt.unit)})</option>`).join('');
-          if (prevW && curWeekTargets.some((wt) => wt.id === prevW)) wSel.value = prevW;
+            `<option value="">Link to Weekly Target (Optional)</option>` +
+            activeWeekTargets.map((wt) => {
+              const wkTag = wt.weekKey === nextWeekKey ? 'Next Wk' : 'This Wk';
+              return `<option value="${escapeHtml(wt.id)}">🎯 [${wkTag}] ${escapeHtml(wt.title)} (${wt.targetValue} ${escapeHtml(wt.unit)})</option>`;
+            }).join('');
+          if (prevW && activeWeekTargets.some((wt) => wt.id === prevW)) wSel.value = prevW;
         });
 
         const curMonthKey = getDateStr(0).slice(0, 7);
@@ -4040,29 +4012,7 @@
         document.getElementById('kpi-hours-bar').style.width = `${hoursBarPct}%`;
         document.getElementById('kpi-daily-avg').textContent = `${dailyAvg.toFixed(1)} hrs/day`;
 
-        // Card 3: Effective Hourly Rate & Top Platform
-        const avgRate = totalHours > 0 ? totalUsd / totalHours : 0;
-        const rateBarPct = Math.min(100, Math.round((avgRate / 25) * 100));
-        document.getElementById('kpi-hourly-rate').textContent = `$${avgRate.toFixed(2)}`;
-        document.getElementById('kpi-rate-bar').style.width = `${rateBarPct}%`;
 
-        const earnMap = {};
-        const hourMap = {};
-        monthEntries.forEach((e) => {
-          earnMap[e.platformId] = (earnMap[e.platformId] || 0) + (Number(e.amount) || 0);
-          hourMap[e.platformId] = (hourMap[e.platformId] || 0) + (Number(e.hours) || 0);
-        });
-
-        let topName = 'No data yet';
-        let topVal = 0;
-        state.platforms.forEach((p) => {
-          const val = earnMap[p.id] || 0;
-          if (val > topVal) {
-            topVal = val;
-            topName = `${p.name} ($${val.toFixed(0)})`;
-          }
-        });
-        document.getElementById('kpi-top-platform').textContent = topName;
 
         // Card 4: Today's Tasks
         const totalTasks = state.tasks.length;
@@ -4152,7 +4102,7 @@
 
         list.innerHTML = filtered
           .map((t) => {
-            const plat = getPlatform(t.platformId);
+            const plat = t.platformId ? state.platforms.find((p) => p.id === t.platformId) : null;
             const dStr = t.dueDate || todayStr;
             const isOverdue = !t.completed && dStr < todayStr;
             const dateBadgeClass = isOverdue ? 'status-amber' : dStr === todayStr ? 'status-synced' : 'status-local';
@@ -4165,7 +4115,7 @@
                     <div class="text-[13px] font-semibold break-words ${t.completed ? 'line-through' : ''}" style="${t.completed ? 'color:var(--text-muted)' : ''}">${escapeHtml(t.title)}</div>
                     <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
                       <span class="status-chip ${dateBadgeClass} font-mono-num">${escapeHtml(formatFriendlyDate(dStr))}</span>
-                      <span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>
+                      ${plat ? `<span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>` : ''}
                       ${(() => {
                         const wt = t.weeklyTargetId ? (state.weeklyTargets || []).find((x) => x.id === t.weeklyTargetId) : null;
                         if (!wt) return '';
@@ -4391,13 +4341,15 @@
 
         // Sub-section B: Weekly Targets
         const curWeekKey = getCurrentMondayStr();
+        const nextWeekKey = shiftDateStr(curWeekKey, 7);
         const allWeekly = Array.isArray(state.weeklyTargets) ? state.weeklyTargets : [];
         const addWeeklyForm = document.getElementById('form-add-weekly-target');
-        if (addWeeklyForm) addWeeklyForm.style.display = activeWeeklyView === 'current' ? 'flex' : 'none';
+        if (addWeeklyForm) addWeeklyForm.style.display = activeWeeklyView === 'history' ? 'none' : 'flex';
 
+        const targetViewWeekKey = activeWeeklyView === 'next' ? nextWeekKey : curWeekKey;
         const visibleWeekly = activeWeeklyView === 'history'
           ? allWeekly.filter((wt) => wt.weekKey < curWeekKey).sort((a, b) => b.weekKey.localeCompare(a.weekKey))
-          : allWeekly.filter((wt) => wt.weekKey === curWeekKey);
+          : allWeekly.filter((wt) => wt.weekKey === targetViewWeekKey);
 
         const wOverallPct = visibleWeekly.length > 0
           ? Math.round(visibleWeekly.reduce((sum, wt) => sum + getWeeklyTargetStats(wt).pct, 0) / visibleWeekly.length)
@@ -4406,6 +4358,8 @@
         if (wOverallChip) {
           wOverallChip.textContent = activeWeeklyView === 'history'
             ? `${visibleWeekly.length} Archived`
+            : activeWeeklyView === 'next'
+            ? `Next: ${formatWeekRangeLabel(nextWeekKey)}`
             : `${formatWeekRangeLabel(curWeekKey)} · ${wOverallPct}%`;
         }
 
@@ -4415,7 +4369,9 @@
         if (visibleWeekly.length === 0) {
           wList.innerHTML = activeWeeklyView === 'history'
             ? `<div class="empty-box">No past weeks archived yet. Past targets appear here automatically after Sunday 11:59 PM.</div>`
-            : `<div class="empty-box">No weekly targets for ${escapeHtml(formatWeekRangeLabel(curWeekKey))} yet. Add one above and link your daily tasks!</div>`;
+            : activeWeeklyView === 'next'
+            ? `<div class="empty-box">No targets planned for Next Week (${escapeHtml(formatWeekRangeLabel(nextWeekKey))}) yet. Add one above!</div>`
+            : `<div class="empty-box">No weekly targets for ${escapeHtml(formatWeekRangeLabel(curWeekKey))} yet. Add one above or plan Next Week!</div>`;
           return;
         }
 
@@ -4459,6 +4415,7 @@
                 </div>
                 <div class="inline-flex items-center gap-1 flex-shrink-0">
                   ${isPast && !reached ? `<button type="button" class="ui-btn ui-btn-sm ui-btn-emerald" data-carry-wt="${escapeHtml(wt.id)}" title="Carry over remaining ${remaining} ${escapeHtml(wt.unit)} to This Week">Carry Over (${remaining}) →</button>` : ''}
+                  ${wt.weekKey === curWeekKey ? `<button type="button" class="ui-btn ui-btn-sm" style="padding:3px 7px;font-size:10.5px" data-move-next-wt="${escapeHtml(wt.id)}" title="Move this target to Next Week (${escapeHtml(formatWeekRangeLabel(nextWeekKey))})">→ Next Wk</button>` : ''}
                   <button type="button" class="icon-action-btn" style="${isOpen ? 'transform:rotate(180deg);border-color:rgba(99,102,241,0.5);color:var(--accent-indigo)' : ''}" data-toggle-wt-panel="${escapeHtml(wt.id)}" title="Show / Hide Linked Tasks">${ICONS.chevronDown}</button>
                   ${!isPast ? `
                     <button type="button" class="icon-action-btn" data-step-wt="${escapeHtml(wt.id)}" data-delta="-1" title="Decrement">${ICONS.minus}</button>
@@ -4528,24 +4485,11 @@
       /* BACKGROUND-PROOF FOCUS TIMER & CIRCULAR RING          */
       /* ===================================================== */
       function syncTimerModeControlsUI() {
-        const bP = document.getElementById('btn-mode-pomo');
-        const bS = document.getElementById('btn-mode-shift');
-        const presetsRow = document.getElementById('timer-presets-row');
-
-        if (timerState.mode === 'pomodoro') {
-          bP.classList.add('ui-btn-primary');
-          bP.classList.remove('border-0', 'bg-transparent');
-          bS.classList.remove('ui-btn-primary');
-          bS.classList.add('border-0', 'bg-transparent');
-          presetsRow.style.display = 'inline-flex';
-        } else {
-          bS.classList.add('ui-btn-primary');
-          bS.classList.remove('border-0', 'bg-transparent');
-          bP.classList.remove('ui-btn-primary');
-          bP.classList.add('border-0', 'bg-transparent');
-          presetsRow.style.display = 'none';
+        timerState.mode = 'pomodoro';
+        const customInp = document.getElementById('timer-custom-mins');
+        if (customInp && document.activeElement !== customInp) {
+          customInp.value = String(timerState.pomoMinutes || 25);
         }
-
         document.querySelectorAll('#timer-presets-row .filter-pill').forEach((b) => {
           b.classList.toggle('active', Number(b.dataset.pomoMins) === timerState.pomoMinutes);
         });
@@ -4560,6 +4504,10 @@
       }
 
       function renderFocusTimeStats() {
+        const statsStrip = document.getElementById('focus-stats-strip');
+        if (statsStrip) {
+          statsStrip.style.display = timerState.running ? 'none' : 'grid';
+        }
         const sessions = Array.isArray(state.focusSessions) ? state.focusSessions : [];
         const todayStr = getDateStr(0);
         let todaySecs = 0;
@@ -4718,16 +4666,10 @@
           ? (timerState.mode === 'pomodoro' ? 'Focusing...' : 'Shift Running')
           : elapsedSecs > 0 ? 'Paused' : 'Ready';
 
-        // Circular SVG Progress Ring (r = 68 => C = 427.256)
-        const circumference = 2 * Math.PI * 68;
-        let progressRatio = 0;
-        if (timerState.mode === 'pomodoro') {
-          progressRatio = elapsedSecs / Math.max(1, timerState.pomoMinutes * 60);
-        } else {
-          progressRatio = (elapsedSecs % 3600) / 3600;
-        }
-        const offset = circumference * (1 - Math.min(1, Math.max(0, progressRatio)));
-        document.getElementById('timer-ring-fg').style.strokeDashoffset = String(offset);
+        const progressRatio = elapsedSecs / Math.max(1, timerState.pomoMinutes * 60);
+        const barPct = Math.min(100, Math.max(0, Math.round(progressRatio * 100)));
+        const barFg = document.getElementById('timer-bar-fg');
+        if (barFg) barFg.style.width = `${barPct}%`;
       }
 
       function ensureTimerTickLoop() {
@@ -5401,7 +5343,7 @@
 
         container.innerHTML = filtered
           .map((rt) => {
-            const plat = getPlatform(rt.platformId);
+            const plat = rt.platformId ? state.platforms.find((p) => p.id === rt.platformId) : null;
             const wt = rt.weeklyTargetId ? (state.weeklyTargets || []).find((w) => w.id === rt.weeklyTargetId) : null;
             const freqClass = rt.frequency === 'Daily' ? 'status-synced' : 'status-syncing';
             const worth = Math.max(1, Number(rt.worthUnits) || 1);
@@ -5411,7 +5353,7 @@
                   <div class="text-[13px] font-semibold break-words">${escapeHtml(rt.title)}</div>
                   <div class="flex items-center gap-1.5 flex-wrap mt-1">
                     <span class="status-chip ${freqClass}">${escapeHtml(rt.frequency)}</span>
-                    <span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>
+                    ${plat ? `<span class="status-chip status-syncing">${escapeHtml(plat.name)}</span>` : ''}
                     ${wt ? `<span class="status-chip status-synced">${ICONS.link}<span>${escapeHtml(wt.title)} (+${worth})</span></span>` : ''}
                   </div>
                 </div>
@@ -5463,7 +5405,7 @@
             state.tasks.unshift({
               id: 'task_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               title: rt.title,
-              platformId: rt.platformId || (state.platforms[0] ? state.platforms[0].id : ''),
+              platformId: rt.platformId || '',
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
@@ -5513,7 +5455,7 @@
             state.tasks.unshift({
               id: 'task_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               title: rt.title,
-              platformId: rt.platformId || (state.platforms[0] ? state.platforms[0].id : ''),
+              platformId: rt.platformId || '',
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
@@ -6558,22 +6500,18 @@
         });
 
         // Focus Timer (Wall-Clock Background-Proof)
-        document.getElementById('btn-mode-pomo').addEventListener('click', () => {
-          timerState.mode = 'pomodoro';
-          syncTimerModeControlsUI();
-          resetTimer();
-        });
-
-        document.getElementById('btn-mode-shift').addEventListener('click', () => {
-          timerState.mode = 'shift';
-          syncTimerModeControlsUI();
-          resetTimer();
-        });
-
         document.getElementById('timer-presets-row').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-pomo-mins]');
           if (!btn) return;
           timerState.pomoMinutes = Number(btn.dataset.pomoMins) || 25;
+          syncTimerModeControlsUI();
+          resetTimer();
+        });
+
+        document.getElementById('timer-custom-mins').addEventListener('change', (e) => {
+          const val = Math.min(360, Math.max(1, Math.round(Number(e.target.value) || 25)));
+          e.target.value = String(val);
+          timerState.pomoMinutes = val;
           syncTimerModeControlsUI();
           resetTimer();
         });
@@ -6722,6 +6660,11 @@
           if (!btn) return;
           activeWeeklyView = btn.dataset.weeklyView;
           document.querySelectorAll('#weekly-view-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          const wkSel = document.getElementById('wt-week-select');
+          if (wkSel && (activeWeeklyView === 'current' || activeWeeklyView === 'next')) {
+            const curWk = getCurrentMondayStr();
+            wkSel.value = activeWeeklyView === 'next' ? shiftDateStr(curWk, 7) : curWk;
+          }
           renderMonthlyAndWeeklyGoals();
         });
 
@@ -6731,10 +6674,11 @@
           const title = inp.value.trim();
           if (!title) return;
           if (!Array.isArray(state.weeklyTargets)) state.weeklyTargets = [];
+          const chosenWeek = document.getElementById('wt-week-select').value || getCurrentMondayStr();
           const newId = 'wt_' + Date.now();
           state.weeklyTargets.unshift({
             id: newId,
-            weekKey: getCurrentMondayStr(),
+            weekKey: chosenWeek,
             title,
             targetValue: Math.max(1, Number(document.getElementById('wt-target-input').value) || 7),
             unit: document.getElementById('wt-unit-input').value.trim() || 'tasks',
@@ -6742,12 +6686,15 @@
             manualProgress: 0,
             carriedFromId: ''
           });
+          const curWk = getCurrentMondayStr();
+          activeWeeklyView = chosenWeek > curWk ? 'next' : 'current';
+          document.querySelectorAll('#weekly-view-bar .filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.weeklyView === activeWeeklyView));
           expandedWeeklyIds.add(newId);
           inp.value = '';
           saveState();
           populateSelects();
           renderMonthlyAndWeeklyGoals();
-          showToast('Weekly Target added');
+          showToast(`Added target for ${formatWeekRangeLabel(chosenWeek)}`);
         });
 
         document.getElementById('weekly-targets-list').addEventListener('click', (e) => {
@@ -6771,6 +6718,19 @@
             renderTasks();
             renderMonthlyAndWeeklyGoals();
             renderWorkKpisAndPlatforms();
+            return;
+          }
+
+          const moveNextBtn = e.target.closest('[data-move-next-wt]');
+          if (moveNextBtn) {
+            const wt = (state.weeklyTargets || []).find((x) => x.id === moveNextBtn.dataset.moveNextWt);
+            if (!wt) return;
+            const nextWk = shiftDateStr(getCurrentMondayStr(), 7);
+            wt.weekKey = nextWk;
+            saveState();
+            populateSelects();
+            renderMonthlyAndWeeklyGoals();
+            showToast(`Moved "${wt.title}" to Next Week (${formatWeekRangeLabel(nextWk)})`);
             return;
           }
 
@@ -6843,7 +6803,7 @@
           state.tasks.unshift({
             id: 'task_' + Date.now(),
             title,
-            platformId: state.platforms[0] ? state.platforms[0].id : '',
+            platformId: '',
             priority: 'Medium',
             skillId: '',
             subtaskId: '',
@@ -7387,7 +7347,7 @@
             state.tasks.unshift({
               id: 'task_' + Date.now(),
               title: rt.title,
-              platformId: rt.platformId || (state.platforms[0] ? state.platforms[0].id : ''),
+              platformId: rt.platformId || '',
               priority: rt.priority || 'Medium',
               skillId: rt.skillId || '',
               subtaskId: '',
