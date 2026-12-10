@@ -2372,6 +2372,129 @@
     </div>
   </div>
 
+  <!-- Modal: Edit Daily Task -->
+  <div id="modal-edit-task" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-edit-task-title">
+    <div class="modal-card">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-edit-task-title" class="font-display text-base font-bold">Edit Daily Task</h3>
+        <button type="button" class="icon-action-btn" data-close-modal="modal-edit-task">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-edit-task" class="flex flex-col gap-3">
+        <input id="edit-task-id" type="hidden" />
+        <div>
+          <label for="edit-task-title" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Task Title</label>
+          <input id="edit-task-title" type="text" class="ui-input" required />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="edit-task-platform" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Platform (Optional)</label>
+            <select id="edit-task-platform" class="ui-select"></select>
+          </div>
+          <div>
+            <label for="edit-task-date" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Scheduled Date</label>
+            <input id="edit-task-date" type="date" class="ui-input font-mono-num" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-2">
+            <label for="edit-task-wt" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Weekly Target (Optional)</label>
+            <select id="edit-task-wt" class="ui-select"></select>
+          </div>
+          <div>
+            <label for="edit-task-worth" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Units Worth</label>
+            <input id="edit-task-worth" type="number" min="1" step="1" class="ui-input font-mono-num" required />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" class="ui-btn" data-close-modal="modal-edit-task">Cancel</button>
+          <button type="submit" class="ui-btn ui-btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Monthly Goal -->
+  <div id="modal-edit-mg" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-edit-mg-title">
+    <div class="modal-card">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-edit-mg-title" class="font-display text-base font-bold">Edit Monthly Goal</h3>
+        <button type="button" class="icon-action-btn" data-close-modal="modal-edit-mg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-edit-mg" class="flex flex-col gap-3">
+        <input id="edit-mg-id" type="hidden" />
+        <div>
+          <label for="edit-mg-title" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Goal Title</label>
+          <input id="edit-mg-title" type="text" class="ui-input" required />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="edit-mg-target" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Target Value</label>
+            <input id="edit-mg-target" type="number" min="1" step="1" class="ui-input font-mono-num" required />
+          </div>
+          <div>
+            <label for="edit-mg-unit" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Unit</label>
+            <input id="edit-mg-unit" type="text" class="ui-input" required />
+          </div>
+        </div>
+        <div>
+          <label for="edit-mg-manual" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Manual Progress Offset</label>
+          <input id="edit-mg-manual" type="number" step="1" class="ui-input font-mono-num" required />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" class="ui-btn" data-close-modal="modal-edit-mg">Cancel</button>
+          <button type="submit" class="ui-btn ui-btn-primary">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Weekly Target -->
+  <div id="modal-edit-wt" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-edit-wt-title">
+    <div class="modal-card">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-edit-wt-title" class="font-display text-base font-bold">Edit Weekly Target</h3>
+        <button type="button" class="icon-action-btn" data-close-modal="modal-edit-wt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-edit-wt" class="flex flex-col gap-3">
+        <input id="edit-wt-id" type="hidden" />
+        <div>
+          <label for="edit-wt-title" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Weekly Target Title</label>
+          <input id="edit-wt-title" type="text" class="ui-input" required />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="edit-wt-target" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Target Value</label>
+            <input id="edit-wt-target" type="number" min="1" step="1" class="ui-input font-mono-num" required />
+          </div>
+          <div>
+            <label for="edit-wt-unit" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Unit</label>
+            <input id="edit-wt-unit" type="text" class="ui-input" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="edit-wt-mg" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Link to Monthly Goal</label>
+            <select id="edit-wt-mg" class="ui-select"></select>
+          </div>
+          <div>
+            <label for="edit-wt-manual" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Manual Progress Offset</label>
+            <input id="edit-wt-manual" type="number" step="1" class="ui-input font-mono-num" required />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" class="ui-btn" data-close-modal="modal-edit-wt">Cancel</button>
+          <button type="submit" class="ui-btn ui-btn-primary">Save Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Add / Edit Habit -->
   <div id="modal-habit" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-habit-title">
     <div class="modal-card">
@@ -4141,6 +4264,7 @@
                 </div>
                 <div class="inline-flex items-center gap-1 flex-shrink-0">
                   <button type="button" class="icon-action-btn" style="${t.reminderAt && !t.reminderFired ? 'color:var(--accent-amber);border-color:rgba(245,158,11,0.55)' : ''}" data-set-task-rem="${escapeHtml(t.id)}" title="${t.reminderAt ? 'Edit Reminder (' + escapeHtml(t.reminderAt.replace('T', ' ')) + ')' : 'Set Reminder for this Task'}">${ICONS.bell}</button>
+                  <button type="button" class="icon-action-btn" data-edit-task="${escapeHtml(t.id)}" title="Edit Task">${ICONS.pencil}</button>
                   <button type="button" class="icon-action-btn" data-save-task-template="${escapeHtml(t.id)}" title="Save as Daily Recurring Template">${ICONS.repeat}</button>
                   <button type="button" class="icon-action-btn danger" data-del-task="${escapeHtml(t.id)}" title="Delete Task">${ICONS.x}</button>
                 </div>
@@ -4350,6 +4474,7 @@
                         <button type="button" class="icon-action-btn" data-step-mg="${escapeHtml(mg.id)}" data-delta="-1" title="Decrement">${ICONS.minus}</button>
                         <button type="button" class="icon-action-btn" style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.35)" data-step-mg="${escapeHtml(mg.id)}" data-delta="1" title="Increment">${ICONS.plus}</button>
                       ` : ''}
+                      <button type="button" class="icon-action-btn" data-edit-mg="${escapeHtml(mg.id)}" title="Edit Monthly Goal">${ICONS.pencil}</button>
                       <button type="button" class="icon-action-btn danger" data-del-mg="${escapeHtml(mg.id)}" title="Delete Monthly Goal">${ICONS.x}</button>
                     </div>
                   </div>
@@ -4448,6 +4573,7 @@
                     <button type="button" class="icon-action-btn" data-step-wt="${escapeHtml(wt.id)}" data-delta="-1" title="Decrement">${ICONS.minus}</button>
                     <button type="button" class="icon-action-btn" style="color:var(--accent-emerald);border-color:rgba(16,185,129,0.35)" data-step-wt="${escapeHtml(wt.id)}" data-delta="1" title="Increment">${ICONS.plus}</button>
                   ` : ''}
+                  <button type="button" class="icon-action-btn" data-edit-wt="${escapeHtml(wt.id)}" title="Edit Weekly Target">${ICONS.pencil}</button>
                   <button type="button" class="icon-action-btn danger" data-del-wt="${escapeHtml(wt.id)}" title="Delete Weekly Target">${ICONS.x}</button>
                 </div>
               </div>
@@ -6128,6 +6254,25 @@
             openReminderModal('task', remBtn.dataset.setTaskRem);
             return;
           }
+          const editBtn = e.target.closest('[data-edit-task]');
+          if (editBtn) {
+            const t = state.tasks.find((x) => x.id === editBtn.dataset.editTask);
+            if (!t) return;
+            document.getElementById('edit-task-id').value = t.id;
+            document.getElementById('edit-task-title').value = t.title || '';
+            const platSel = document.getElementById('edit-task-platform');
+            platSel.innerHTML = `<option value="">General / No Platform</option>` + state.platforms.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+            platSel.value = t.platformId || '';
+            document.getElementById('edit-task-date').value = t.dueDate || getDateStr(0);
+            const wtSel = document.getElementById('edit-task-wt');
+            const curWk = getCurrentMondayStr();
+            const availWts = (state.weeklyTargets || []).filter((w) => w.weekKey >= curWk);
+            wtSel.innerHTML = `<option value="">None (Standalone Task)</option>` + availWts.map((w) => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.title)}</option>`).join('');
+            wtSel.value = t.weeklyTargetId || '';
+            document.getElementById('edit-task-worth').value = Math.max(1, Number(t.worthUnits) || 1);
+            document.getElementById('modal-edit-task').classList.add('open');
+            return;
+          }
           const del = e.target.closest('[data-del-task]');
           if (del) {
             state.tasks = state.tasks.filter((x) => x.id !== del.dataset.delTask);
@@ -6295,6 +6440,18 @@
             }
             return;
           }
+          const editBtn = e.target.closest('[data-edit-mg]');
+          if (editBtn) {
+            const mg = (state.monthlyGoals || []).find((x) => x.id === editBtn.dataset.editMg);
+            if (!mg) return;
+            document.getElementById('edit-mg-id').value = mg.id;
+            document.getElementById('edit-mg-title').value = mg.title || '';
+            document.getElementById('edit-mg-target').value = Math.max(1, Number(mg.targetValue) || 1);
+            document.getElementById('edit-mg-unit').value = mg.unit || 'units';
+            document.getElementById('edit-mg-manual').value = Number(mg.manualProgress) || 0;
+            document.getElementById('modal-edit-mg').classList.add('open');
+            return;
+          }
           const delBtn = e.target.closest('[data-del-mg]');
           if (delBtn) {
             const id = delBtn.dataset.delMg;
@@ -6427,6 +6584,23 @@
             return;
           }
 
+          const editBtn = e.target.closest('[data-edit-wt]');
+          if (editBtn) {
+            const wt = (state.weeklyTargets || []).find((x) => x.id === editBtn.dataset.editWt);
+            if (!wt) return;
+            document.getElementById('edit-wt-id').value = wt.id;
+            document.getElementById('edit-wt-title').value = wt.title || '';
+            document.getElementById('edit-wt-target').value = Math.max(1, Number(wt.targetValue) || 1);
+            document.getElementById('edit-wt-unit').value = wt.unit || 'tasks';
+            const mgSel = document.getElementById('edit-wt-mg');
+            const curMonth = getCurrentMonthStr();
+            const mgs = (state.monthlyGoals || []).filter((m) => m.monthKey === curMonth || m.id === wt.monthlyGoalId);
+            mgSel.innerHTML = `<option value="">None (Standalone)</option>` + mgs.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.title)}</option>`).join('');
+            mgSel.value = wt.monthlyGoalId || '';
+            document.getElementById('edit-wt-manual').value = Number(wt.manualProgress) || 0;
+            document.getElementById('modal-edit-wt').classList.add('open');
+            return;
+          }
           const delBtn = e.target.closest('[data-del-wt]');
           if (delBtn) {
             const id = delBtn.dataset.delWt;
@@ -6658,6 +6832,58 @@
           renderSkills();
           renderTasks();
           showToast('Skill updated');
+        });
+
+        document.getElementById('form-edit-task').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('edit-task-id').value;
+          const t = state.tasks.find((x) => x.id === id);
+          if (!t) return;
+          t.title = document.getElementById('edit-task-title').value.trim() || t.title;
+          t.platformId = document.getElementById('edit-task-platform').value;
+          t.dueDate = document.getElementById('edit-task-date').value || t.dueDate;
+          t.weeklyTargetId = document.getElementById('edit-task-wt').value;
+          t.worthUnits = Math.max(1, Number(document.getElementById('edit-task-worth').value) || 1);
+          saveState();
+          document.getElementById('modal-edit-task').classList.remove('open');
+          renderTasks();
+          renderMonthlyAndWeeklyGoals();
+          renderWorkKpisAndPlatforms();
+          showToast('Task updated');
+        });
+
+        document.getElementById('form-edit-mg').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('edit-mg-id').value;
+          const mg = (state.monthlyGoals || []).find((x) => x.id === id);
+          if (!mg) return;
+          mg.title = document.getElementById('edit-mg-title').value.trim() || mg.title;
+          mg.targetValue = Math.max(1, Number(document.getElementById('edit-mg-target').value) || 1);
+          mg.unit = document.getElementById('edit-mg-unit').value.trim() || 'units';
+          mg.manualProgress = Number(document.getElementById('edit-mg-manual').value) || 0;
+          saveState();
+          document.getElementById('modal-edit-mg').classList.remove('open');
+          populateSelects();
+          renderMonthlyAndWeeklyGoals();
+          showToast('Monthly Goal updated');
+        });
+
+        document.getElementById('form-edit-wt').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('edit-wt-id').value;
+          const wt = (state.weeklyTargets || []).find((x) => x.id === id);
+          if (!wt) return;
+          wt.title = document.getElementById('edit-wt-title').value.trim() || wt.title;
+          wt.targetValue = Math.max(1, Number(document.getElementById('edit-wt-target').value) || 1);
+          wt.unit = document.getElementById('edit-wt-unit').value.trim() || 'tasks';
+          wt.monthlyGoalId = document.getElementById('edit-wt-mg').value;
+          wt.manualProgress = Number(document.getElementById('edit-wt-manual').value) || 0;
+          saveState();
+          document.getElementById('modal-edit-wt').classList.remove('open');
+          populateSelects();
+          renderTasks();
+          renderMonthlyAndWeeklyGoals();
+          showToast('Weekly Target updated');
         });
 
         // Manual Income Entries
