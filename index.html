@@ -6593,7 +6593,7 @@
             document.getElementById('edit-wt-target').value = Math.max(1, Number(wt.targetValue) || 1);
             document.getElementById('edit-wt-unit').value = wt.unit || 'tasks';
             const mgSel = document.getElementById('edit-wt-mg');
-            const curMonth = getCurrentMonthStr();
+            const curMonth = getDateStr(0).slice(0, 7);
             const mgs = (state.monthlyGoals || []).filter((m) => m.monthKey === curMonth || m.id === wt.monthlyGoalId);
             mgSel.innerHTML = `<option value="">None (Standalone)</option>` + mgs.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.title)}</option>`).join('');
             mgSel.value = wt.monthlyGoalId || '';
